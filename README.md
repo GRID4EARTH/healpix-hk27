@@ -11,7 +11,9 @@ HEALPix fields compare with the ERA5 fields they were made from.
 
 - [`docs/method.md`](docs/method.md) explains the method and how to read its
   figures.
-- [`docs/report`](docs/report) gives the results for the trial day.
+- [`docs/report`](docs/report) gives the results for the trial day: a
+  [table of every variable](docs/report/variables.md), the coasts, masked
+  vectors and the critical cases.
 - The [notebooks](notebooks) run the checks. Copies run on the GRID4EARTH
   JupyterHub, with their outputs, are in
   [`docs/report/notebooks`](docs/report/notebooks).
