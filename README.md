@@ -12,7 +12,22 @@ HEALPix fields compare with the ERA5 fields they were made from.
 - [`docs/method.md`](docs/method.md) explains the method and how to read its
   figures.
 - [`docs/report`](docs/report) gives the results for the trial day.
-- The [notebooks](notebooks) run the checks.
+- The [notebooks](notebooks) run the checks. Copies run on the GRID4EARTH
+  JupyterHub, with their outputs, are in
+  [`docs/report/notebooks`](docs/report/notebooks).
+
+## Viewing the data
+
+The ERA5 HK27 trial (2024-09-03, hourly fields) opens in **Gridlook**, a web
+viewer for HEALPix data:
+
+<https://grid4earth.eu/gridlook-preview/#icechunk+https://data.grid4earth.eu/trials/jmdelouis-2026-12-14-era5-hk27/converted-mosaic/reanalysis-era5-hk27/p2026-12-01/ERA5_HK27_20240903_20240903.icechunk/PT1H>
+
+- Gridlook reads the global mosaic of the trial, which holds HEALPix levels
+  3 to 8.
+- Pick the variable and the level in the menu.
+- The mosaic is a trial under `public/trials/`, not a versioned production:
+  its address may change.
 
 ## What is checked
 
@@ -31,6 +46,10 @@ added (**residual**), and whether the differences are a mere smoothing
 (E and B parts).
 
 ## Notebooks
+
+The notebooks below have no outputs. To read the results without running
+them, open the [copies with outputs](docs/report/notebooks), run on
+2024-09-03 at 00 and 12 UTC.
 
 | Notebook                                                     | What it shows                                                                      | Needs                                                                                      |
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |

@@ -13,3 +13,4 @@
   - vector pairs in spin 1 (E and B).
 - `python -m healpix_hk27.validate`: the check of every variable, as a report (figures, spectra, `results.json`).
 - Method page and four validation notebooks: method, scalar fields, vector fields, all variables (#1).
+- The notebooks run on the JupyterHub, with outputs, in `docs/report/notebooks`; a Gridlook link to the trial (#3).
