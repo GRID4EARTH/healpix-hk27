@@ -28,6 +28,8 @@ repos:
     rev: 0.9.1
     hooks:
       - id: nbstripout
+        # the copies run on the JupyterHub keep their outputs
+        exclude: ^docs/report/notebooks/
         args:
           - "--extra-keys=metadata.kernelspec metadata.language_info.version"
   - repo: https://github.com/rbubley/mirrors-prettier
