@@ -76,11 +76,36 @@ with each result.
 
 Each variable carries its method in the attribute `resampling:method`.
 
-| Method             | How the field was made                                                                                                       | What the check should show                                                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sht`, `sht_spin1` | analysis of the source to `lmax = 639`, then synthesis at the HEALPix cell centres                                           | transfer 1 and residual close to zero at every scale: this checks the conversion itself (ring geometry, truncation, WGS84 latitudes)            |
-| `psf`              | a least-squares fit of cell values (healpix-resample `PSFResampler`), bounded to the physical range of the variable (`clip`) | transfer close to 1 at large scales. Departures grow towards the cell size (l of a few hundred), where the cells cannot hold the source scales. |
-| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the global mean (`l = 0`) kept                                                                                          |
+| Method             | How the field was made                                                                                                       | What the check should show                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `sht`, `sht_spin1` | analysis of the source to `lmax = 639`, then synthesis at the HEALPix cell centres                                           | transfer 1 and residual close to zero at every scale: this checks the conversion itself (ring geometry, truncation, WGS84 latitudes) |
+| `psf`              | a least-squares fit of cell values (healpix-resample `PSFResampler`), bounded to the physical range of the variable (`clip`) | transfer 1 at large scales, **rising above 1** towards the cell size, with coherence close to 1 (see below)                          |
+| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the global mean (`l = 0`) kept                                                                               |
+
+### Why the PSF fields have a transfer above 1 at small scales
+
+The PSF fit does not sample the source at the cell centres. It looks for the
+cell values `x` that, once spread back onto the source points by a Gaussian
+kernel `G`, best reproduce the source `y`: it minimises `|G x − y|²` with a
+damping term.
+
+Since `G` smooths, the solution `x` is partly **deconvolved**. Its small
+scales are raised by about the inverse of the kernel window, as far as the
+damping allows. The cell values are therefore not point values of the field:
+they are the coefficients of a Gaussian-kernel representation of it.
+
+In the spectra this shows as:
+
+- **a transfer above 1** that grows with `l`: about 1.3 at `l` 400–500 in
+  the ERA5 trial, the same for every `psf` variable, whatever its spectrum;
+- **a coherence that stays close to 1**: what is added is the source itself,
+  sharpened, not noise.
+
+What this means in practice:
+
+- **Means over regions of a few cells or more** are not affected.
+- **Single-cell values** carry more small-scale variance than the source.
+- **Spread with the kernel `G`**, the cell values give back the source.
 
 ## Limits
 
