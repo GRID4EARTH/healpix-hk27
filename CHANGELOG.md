@@ -1,0 +1,15 @@
+# Changelog
+
+## Unreleased
+
+- `healpix_hk27.spectra`:
+  - source, HEALPix, cross and residual spectra of two sets of `a_lm` on the same basis;
+  - transfer and coherence;
+  - a summary by band of multipoles.
+- `healpix_hk27.store.TileSet`: full-sphere maps from the 768 tile stores of a HEALPix product.
+- `healpix_hk27.era5.ERA5Checker`:
+  - the ERA5 HK27 HEALPix fields against their ERA5 source, read with the code of the conversion;
+  - scalar fields;
+  - vector pairs in spin 1 (E and B).
+- `python -m healpix_hk27.validate`: the check of every variable, as a report (figures, spectra, `results.json`).
+- Method page and four validation notebooks: method, scalar fields, vector fields, all variables (#1).
