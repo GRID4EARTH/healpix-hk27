@@ -63,9 +63,9 @@ curve.
   - near the poles, the undamped fit (`lam = 0`, the default of the
     conversion code) leaves ring-aligned stripes (section 6);
   - the bounded fits (`clip`) need a damping. The trial got one from a
-    local patch that redid every non-converging fit with `lam = 0.03`. The
-    code of the conversion alone (`lam = 0`) gives much noisier fields
-    (section 7.4).
+    retry in healpix-convert `b069176`, which redid every non-converging fit
+    with `lam = 0.03`. The code on `main` (`lam = 0`, no retry) gives much
+    noisier fields (section 7.4).
 - Section 9 is the plan to fix these points.
 
 ## How to read the figures
@@ -387,10 +387,13 @@ The sea ice of the trial is good. Its spectrum is kept with a coherence of
 dominates the spectra of both fields, as for the SST. Its fit residual at the
 source points is 1.1e-2 at the 99th percentile.
 
-**How the trial's bounded fields were made.** The code of the conversion
-(`cce412b`) uses no damping (`PSF_LAM = 0`). The trial ran with a local patch
-of it: a fit whose conjugate gradient did not converge was redone with
-`lam = 0.03`. The bounded fields did not converge, so they are `lam = 0.03`
+**How the trial's bounded fields were made.** The trial ran healpix-convert
+`b069176`, on the branch `feat/era5-hk27-validation-production`
+([project-guidelines#91](https://github.com/GRID4EARTH/project-guidelines/issues/91)).
+In that version, a fit whose conjugate gradient did not converge was redone
+with `lam = 0.03`. The store's `grid4earth:code` attribute names `cce412b`,
+which has no damping and no retry (`PSF_LAM = 0`), and which was used for the
+re-runs of this report. The bounded fields did not converge, so they are `lam = 0.03`
 fits. A re-run at 00 UTC reproduces the store (max |difference| / std):
 
 | Field            | `lam = 0` |                `lam = 0.03` |
@@ -399,7 +402,7 @@ fits. A re-run at 00 UTC reproduces the store (max |difference| / std):
 | `hus` at 850 hPa |        81 |                        2e-6 |
 | `pr`             |       140 | 6e-3 (99th percentile 7e-7) |
 
-The store's metadata records neither the patch nor the damping used.
+The store's metadata records neither the retry nor the damping used.
 
 **Without damping, bounded fits are noisy.** The table gives the smallest
 coherence with the ERA5 source in the bands `l` 51–200 / 201–400 / 401–500,
@@ -425,8 +428,8 @@ at 00 UTC: for the trial (`lam = 0.03`) and for re-runs at three dampings.
   ([GRID4EARTH/healpix-resample#182](https://github.com/GRID4EARTH/healpix-resample/issues/182)).
 
 For users, the trial's fields can be used. For producers, the damping must be
-in the code, and recorded in the metadata, not in a local patch: a re-run from
-the code alone would be much worse. This is tracked in
+on `main` and recorded in the metadata, and `grid4earth:code` must name the
+commit that ran: a re-run from `cce412b` would be much worse. This is tracked in
 [GRID4EARTH/healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183).
 
 ### 7.5 Empty fields
@@ -448,13 +451,13 @@ HEALPix alike. This is ERA5, not the conversion.
 
 ## 9. Action plan
 
-| #   | Problem                                                                                                 | Evidence                                                                              | Fix                                                                                                                       | Where                                                                           | Status           |
-| --- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------- |
-| 1   | The damping of the trial came from a local patch, not from the code; without it, bounded fits are noisy | §7.4: coherence 0.52 for `hus` at `l` 201–400 with `lam = 0`, 0.997 with `lam = 0.03` | damping in the code (`PSF_LAM` of 1e-2 to 3e-2, or the retry), for scalars and vectors; record `lam_used` in the metadata | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183) | proposed         |
-| 2   | Stripes of the undamped fit in the polar caps                                                           | §6                                                                                    | the same damping                                                                                                          | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183) | proposed         |
-| 3   | Means of sparse hydrometeors raised by the bounded non-conservative fit                                 | §7.1: `cl` at 50 hPa +28.6 %                                                          | `psf_conservative` for `cl`, `cli`, `clw`, `qr`, `qs`; check `cl` at 50 hPa (large-scale coherence 0.87)                  | [healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182) | proposed, tested |
-| 4   | The mean check used `l = 0`                                                                             | §7.2: false −0.8 % on snow                                                            | area-weighted means                                                                                                       | [healpix-hk27#7](https://github.com/GRID4EARTH/healpix-hk27/issues/7)           | done             |
-| 5   | A new trial with 1 and 3                                                                                | —                                                                                     | re-run the day on the hub, then this report on it                                                                         | healpix-pipeline (announcement issue first; trials under `public/trials/`)      | after 1 and 3    |
+| #   | Problem                                                                                                                              | Evidence                                                                              | Fix                                                                                                                       | Where                                                                           | Status           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------- |
+| 1   | The damping of the trial (retry at `lam = 0.03`, `b069176`) is not on `main` nor in the metadata; without it, bounded fits are noisy | §7.4: coherence 0.52 for `hus` at `l` 201–400 with `lam = 0`, 0.997 with `lam = 0.03` | damping in the code (`PSF_LAM` of 1e-2 to 3e-2, or the retry), for scalars and vectors; record `lam_used` in the metadata | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183) | proposed         |
+| 2   | Stripes of the undamped fit in the polar caps                                                                                        | §6                                                                                    | the same damping                                                                                                          | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183) | proposed         |
+| 3   | Means of sparse hydrometeors raised by the bounded non-conservative fit                                                              | §7.1: `cl` at 50 hPa +28.6 %                                                          | `psf_conservative` for `cl`, `cli`, `clw`, `qr`, `qs`; check `cl` at 50 hPa (large-scale coherence 0.87)                  | [healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182) | proposed, tested |
+| 4   | The mean check used `l = 0`                                                                                                          | §7.2: false −0.8 % on snow                                                            | area-weighted means                                                                                                       | [healpix-hk27#7](https://github.com/GRID4EARTH/healpix-hk27/issues/7)           | done             |
+| 5   | A new trial with 1 and 3                                                                                                             | —                                                                                     | re-run the day on the hub, then this report on it                                                                         | healpix-pipeline (announcement issue first; trials under `public/trials/`)      | after 1 and 3    |
 
 Items 1 and 3 change the conversion, so the published trial is not
 re-written: a new trial will be made and checked with this report, and
@@ -484,7 +487,7 @@ Not a problem, no action:
   [`scripts/build_figures.py`](scripts/build_figures.py).
 - **Code:**
   - healpix-analyse 2026.12.3; healpix-resample 2026.12.1;
-  - healpix-convert at commit `cce412b` (the code of the conversion);
+  - healpix-convert at commit `cce412b` for the re-runs (the trial ran `b069176`, section 7.4);
   - ERA5 from the Copernicus Climate Data Store.
 
 Contains modified Copernicus Climate Change Service information (2024).
