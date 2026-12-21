@@ -319,7 +319,12 @@ mind. It is tracked in
 [GRID4EARTH/healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182).
 
 **Tested fix:** the same fields converted with `psf_conservative` keep their
-mean. `cl`, `cli`, `clw`, `qr` and `qs` should use it.
+mean, and with `lam = 1e-3` their coherence with the source is as good or
+better (`cli` at 50 hPa: 0.98 up to `l = 400`, against 0.97–0.99 with `psf`).
+One exception to check: for `cl` at 50 hPa, a field almost empty, the
+conservative fit lowers the coherence at the largest scales (0.87 against
+0.96 at `l ≤ 50`). So `cl`, `cli`, `clw`, `qr` and `qs` should move to
+`psf_conservative`, with a check of `cl` in the next trial.
 
 ### 7.2 Snow water (`hydro_weq_snow_box`): a false alarm
 
@@ -340,8 +345,23 @@ mean of the equal-area cells:
 
 This is the order of the flattening of the WGS84 ellipsoid (e² = 0.0067).
 Snow sits at high latitudes, hence −0.8 %. The check now uses area-weighted
-means, in `results.json` as `mean_rel_diff`, and the variable table uses
+means, in [`data/means.json`](data/means.json) for this report and as
+`mean_rel_diff` in `results.json` for new runs; the variable table uses
 them.
+
+With these means:
+
+- every `psf_conservative` field keeps its mean to 2e-7;
+- the harmonic fields (`sht`) change by 1e-4 or less;
+- non-conservative `psf` fields found mostly at high latitudes change by
+  +0.7 to +1 %: sea ice +0.74 %, snow fraction +1.0 %, soil water +0.7 %.
+  This is expected, and not a defect. The trial places the ERA5 latitudes
+  on the WGS84 ellipsoid, where a cap poleward of 60° covers 0.73 % more of
+  the surface than on a sphere (0.1350 against 0.1340). A field that keeps
+  its values at each latitude therefore weighs 0.7 % more there. A
+  conservative fit would keep the spherical mean instead.
+
+Only the hydrometeors of section 7.1 change by more than 2 %.
 
 ### 7.3 Numbers that look wrong but are not
 
@@ -353,7 +373,7 @@ them.
   ![rsdt](figures/critical_rsdt_00h.png)
 
 - **`w`:** its global mean is close to zero, so the relative change of the
-  mean (6e-4 at 50 hPa) is meaningless.
+  mean (up to 14 % at 50 hPa) is meaningless; its spectra are exact.
 
 ### 7.4 Bounded fits: not reproducible with the current healpix-resample
 
@@ -431,7 +451,7 @@ HEALPix alike. This is ERA5, not the conversion.
 | --- | --- | --- | --- | --- | --- |
 | 1 | The bounded PSF fit of healpix-resample 2026.12.1 is noisy and not reproducible without damping | §7.4: coherence 0.52 for `hus` at `l` 201–400, against 0.997 in the trial | find the change since `f9f141b`; a regression test on an underdetermined bounded fit | [healpix-resample#182](https://github.com/GRID4EARTH/healpix-resample/issues/182) | in progress |
 | 2 | No damping in the conversion (`PSF_LAM = 0`) | §6: stripes in the polar caps; §7.4 | `PSF_LAM = 1e-2`, scalars and vectors | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183) | proposed |
-| 3 | Means of sparse hydrometeors raised by the bounded non-conservative fit | §7.1: `cl` at 50 hPa +28.6 % | `psf_conservative` for `cl`, `cli`, `clw`, `qr`, `qs` | [healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182) | proposed, tested |
+| 3 | Means of sparse hydrometeors raised by the bounded non-conservative fit | §7.1: `cl` at 50 hPa +28.6 % | `psf_conservative` for `cl`, `cli`, `clw`, `qr`, `qs`; check `cl` at 50 hPa (large-scale coherence 0.87) | [healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182) | proposed, tested |
 | 4 | The mean check used `l = 0` | §7.2: false −0.8 % on snow | area-weighted means | [healpix-hk27#7](https://github.com/GRID4EARTH/healpix-hk27/issues/7) | done |
 | 5 | A new trial with 1 to 3 | — | re-run the day on the hub, then this report on it | healpix-pipeline (announcement issue first; trials under `public/trials/`) | after 1 to 3 |
 
@@ -454,6 +474,8 @@ Not a problem, no action:
   the code of the conversion.
 - **Currents:** [`scripts/currents.py`](scripts/currents.py), on a laptop
   (CPU), about 15 min.
+- **Damping and conservative tests (§7.1, §7.4):**
+  [`scripts/damping.py`](scripts/damping.py), on the JupyterHub.
 - **Figures and the variable table:**
   [`scripts/build_figures.py`](scripts/build_figures.py).
 - **Code:**

@@ -14,4 +14,6 @@
 - `python -m healpix_hk27.validate`: the check of every variable, as a report (figures, spectra, `results.json`).
 - Method page and four validation notebooks: method, scalar fields, vector fields, all variables (#1).
 - The notebooks run on the JupyterHub, with outputs, in `docs/report/notebooks`; a Gridlook link to the trial (#3).
+- `ERA5Checker.means` and `Check.mean_rel_diff`: the change of the area-weighted global mean, in `results.json` as `mean_rel_diff`; the `l = 0` coefficient is not the mean of WGS84 cells (#7).
+- Report: snow water is not biased; bounded fits not reproducible with healpix-resample 2026.12.1; damping and conservative tests; action plan (#7).
 - Full validation report in `docs/report`: a table of every variable, figures per conversion method, the coasts of the masked fields, a masked-vector test of the PSF resampler, and the critical cases (#5).

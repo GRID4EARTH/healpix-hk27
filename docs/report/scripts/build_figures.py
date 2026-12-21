@@ -427,7 +427,7 @@ for name, r in sorted(rows.items(), key=lambda kv: (order.index(kv[1]["method"])
         note.append("power only at l ≤ 6: coherence meaningless")
     if name == "w":
         note.append("mean ≈ 0: relative change meaningless")
-    if mono is not None and abs(mono) > 5e-3 and name not in ("w",):
+    if mono is not None and abs(mono) > 2e-2 and name not in ("w",):
         note.append("**mean changed**")
     lines.append(
         f"| `{name}` | {r['method']} | {levels} | {max(r['res']):.1e} | {np.median(r['t1']):.3f} | {np.median(r['t3']):.3f} | "

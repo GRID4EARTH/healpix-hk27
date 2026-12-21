@@ -1,0 +1,485 @@
+{
+ "cl_200hPa_00h": {
+  "mean_rel_diff": -0.000296
+ },
+ "cl_200hPa_12h": {
+  "mean_rel_diff": -0.000309
+ },
+ "cl_500hPa_00h": {
+  "mean_rel_diff": 0.0054
+ },
+ "cl_500hPa_12h": {
+  "mean_rel_diff": 0.00599
+ },
+ "cl_50hPa_00h": {
+  "mean_rel_diff": 0.286
+ },
+ "cl_50hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "cl_850hPa_00h": {
+  "mean_rel_diff": 0.00622
+ },
+ "cl_850hPa_12h": {
+  "mean_rel_diff": 0.00568
+ },
+ "cli_200hPa_00h": {
+  "mean_rel_diff": -0.000811
+ },
+ "cli_200hPa_12h": {
+  "mean_rel_diff": 0.000236
+ },
+ "cli_500hPa_00h": {
+  "mean_rel_diff": 0.0082
+ },
+ "cli_500hPa_12h": {
+  "mean_rel_diff": 0.00933
+ },
+ "cli_50hPa_00h": {
+  "mean_rel_diff": 0.154
+ },
+ "cli_50hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "cli_850hPa_00h": {
+  "mean_rel_diff": 0.0114
+ },
+ "cli_850hPa_12h": {
+  "mean_rel_diff": 0.0123
+ },
+ "clivi_00h": {
+  "mean_rel_diff": 1.62e-08
+ },
+ "clivi_12h": {
+  "mean_rel_diff": 3.24e-08
+ },
+ "cllvi_00h": {
+  "mean_rel_diff": 6.46e-08
+ },
+ "cllvi_12h": {
+  "mean_rel_diff": -4.78e-08
+ },
+ "clt_00h": {
+  "mean_rel_diff": -0.000278
+ },
+ "clt_12h": {
+  "mean_rel_diff": -0.000297
+ },
+ "clw_200hPa_00h": {
+  "mean_rel_diff": null
+ },
+ "clw_200hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "clw_500hPa_00h": {
+  "mean_rel_diff": 0.00785
+ },
+ "clw_500hPa_12h": {
+  "mean_rel_diff": 0.00907
+ },
+ "clw_50hPa_00h": {
+  "mean_rel_diff": null
+ },
+ "clw_50hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "clw_850hPa_00h": {
+  "mean_rel_diff": 0.0118
+ },
+ "clw_850hPa_12h": {
+  "mean_rel_diff": 0.0103
+ },
+ "evspsbl_00h": {
+  "mean_rel_diff": 1.73e-07
+ },
+ "evspsbl_12h": {
+  "mean_rel_diff": 4.47e-08
+ },
+ "gpsm_200hPa_00h": {
+  "mean_rel_diff": -0.000176
+ },
+ "gpsm_200hPa_12h": {
+  "mean_rel_diff": -0.000177
+ },
+ "gpsm_500hPa_00h": {
+  "mean_rel_diff": -0.00024
+ },
+ "gpsm_500hPa_12h": {
+  "mean_rel_diff": -0.000241
+ },
+ "gpsm_50hPa_00h": {
+  "mean_rel_diff": -6.82e-05
+ },
+ "gpsm_50hPa_12h": {
+  "mean_rel_diff": -6.86e-05
+ },
+ "gpsm_850hPa_00h": {
+  "mean_rel_diff": -0.000633
+ },
+ "gpsm_850hPa_12h": {
+  "mean_rel_diff": -0.000636
+ },
+ "hfls_00h": {
+  "mean_rel_diff": -5.83e-08
+ },
+ "hfls_12h": {
+  "mean_rel_diff": 4.86e-08
+ },
+ "hfss_00h": {
+  "mean_rel_diff": 1.49e-07
+ },
+ "hfss_12h": {
+  "mean_rel_diff": -3.95e-08
+ },
+ "hus_200hPa_00h": {
+  "mean_rel_diff": -0.00214
+ },
+ "hus_200hPa_12h": {
+  "mean_rel_diff": -0.00213
+ },
+ "hus_500hPa_00h": {
+  "mean_rel_diff": -0.00169
+ },
+ "hus_500hPa_12h": {
+  "mean_rel_diff": -0.00165
+ },
+ "hus_50hPa_00h": {
+  "mean_rel_diff": 2.6e-05
+ },
+ "hus_50hPa_12h": {
+  "mean_rel_diff": 2.48e-05
+ },
+ "hus_850hPa_00h": {
+  "mean_rel_diff": -0.00169
+ },
+ "hus_850hPa_12h": {
+  "mean_rel_diff": -0.0017
+ },
+ "huss_00h": {
+  "mean_rel_diff": -0.00175
+ },
+ "huss_12h": {
+  "mean_rel_diff": -0.00175
+ },
+ "hydro_drainage_box_00h": {
+  "mean_rel_diff": -1.01e-07
+ },
+ "hydro_drainage_box_12h": {
+  "mean_rel_diff": 1.94e-08
+ },
+ "hydro_fract_snow_box_00h": {
+  "mean_rel_diff": 0.0101
+ },
+ "hydro_fract_snow_box_12h": {
+  "mean_rel_diff": 0.00999
+ },
+ "hydro_runoff_box_00h": {
+  "mean_rel_diff": -1.45e-07
+ },
+ "hydro_runoff_box_12h": {
+  "mean_rel_diff": 9.1e-08
+ },
+ "hydro_weq_snow_box_00h": {
+  "mean_rel_diff": -3.09e-09
+ },
+ "hydro_weq_snow_box_12h": {
+  "mean_rel_diff": 4.67e-08
+ },
+ "hydro_wtr_rootzone_box_00h": {
+  "mean_rel_diff": 0.00707
+ },
+ "hydro_wtr_rootzone_box_12h": {
+  "mean_rel_diff": 0.00711
+ },
+ "hydro_wtr_soil_sl_box_soil0_00h": {
+  "mean_rel_diff": 0.00736
+ },
+ "hydro_wtr_soil_sl_box_soil0_12h": {
+  "mean_rel_diff": 0.00736
+ },
+ "hydro_wtr_soil_sl_box_soil3_00h": {
+  "mean_rel_diff": 0.00691
+ },
+ "hydro_wtr_soil_sl_box_soil3_12h": {
+  "mean_rel_diff": 0.00691
+ },
+ "o3_200hPa_00h": {
+  "mean_rel_diff": 0.00248
+ },
+ "o3_200hPa_12h": {
+  "mean_rel_diff": 0.00247
+ },
+ "o3_500hPa_00h": {
+  "mean_rel_diff": -0.000136
+ },
+ "o3_500hPa_12h": {
+  "mean_rel_diff": -0.000117
+ },
+ "o3_50hPa_00h": {
+  "mean_rel_diff": 0.000697
+ },
+ "o3_50hPa_12h": {
+  "mean_rel_diff": 0.000698
+ },
+ "o3_850hPa_00h": {
+  "mean_rel_diff": 0.000349
+ },
+ "o3_850hPa_12h": {
+  "mean_rel_diff": 0.000378
+ },
+ "o3vi_00h": {
+  "mean_rel_diff": 0.000171
+ },
+ "o3vi_12h": {
+  "mean_rel_diff": 0.000176
+ },
+ "pheno_fract_fcp_box_00h": {
+  "mean_rel_diff": 0.000527
+ },
+ "pheno_fract_fcp_box_12h": {
+  "mean_rel_diff": 0.000527
+ },
+ "pheno_lai_ta_box_00h": {
+  "mean_rel_diff": 0.00489
+ },
+ "pheno_lai_ta_box_12h": {
+  "mean_rel_diff": 0.00488
+ },
+ "pr_00h": {
+  "mean_rel_diff": 5.25e-08
+ },
+ "pr_12h": {
+  "mean_rel_diff": 1.61e-07
+ },
+ "pres_msl_00h": {
+  "mean_rel_diff": -1.95e-05
+ },
+ "pres_msl_12h": {
+  "mean_rel_diff": -1.98e-05
+ },
+ "prlr_00h": {
+  "mean_rel_diff": 7.79e-08
+ },
+ "prlr_12h": {
+  "mean_rel_diff": 7.44e-08
+ },
+ "prw_00h": {
+  "mean_rel_diff": 5.54e-09
+ },
+ "prw_12h": {
+  "mean_rel_diff": 3.24e-08
+ },
+ "qr_200hPa_00h": {
+  "mean_rel_diff": null
+ },
+ "qr_200hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "qr_500hPa_00h": {
+  "mean_rel_diff": 0.0546
+ },
+ "qr_500hPa_12h": {
+  "mean_rel_diff": 0.0729
+ },
+ "qr_50hPa_00h": {
+  "mean_rel_diff": null
+ },
+ "qr_50hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "qr_850hPa_00h": {
+  "mean_rel_diff": 0.00514
+ },
+ "qr_850hPa_12h": {
+  "mean_rel_diff": 0.00649
+ },
+ "qrvi_00h": {
+  "mean_rel_diff": 3.56e-08
+ },
+ "qrvi_12h": {
+  "mean_rel_diff": 1.19e-07
+ },
+ "qs_200hPa_00h": {
+  "mean_rel_diff": -0.00265
+ },
+ "qs_200hPa_12h": {
+  "mean_rel_diff": -0.00177
+ },
+ "qs_500hPa_00h": {
+  "mean_rel_diff": -0.000319
+ },
+ "qs_500hPa_12h": {
+  "mean_rel_diff": -0.000145
+ },
+ "qs_50hPa_00h": {
+  "mean_rel_diff": null
+ },
+ "qs_50hPa_12h": {
+  "mean_rel_diff": null
+ },
+ "qs_850hPa_00h": {
+  "mean_rel_diff": 0.00839
+ },
+ "qs_850hPa_12h": {
+  "mean_rel_diff": 0.00765
+ },
+ "qsvi_00h": {
+  "mean_rel_diff": -1.59e-08
+ },
+ "qsvi_12h": {
+  "mean_rel_diff": -1.24e-09
+ },
+ "rho_200hPa_00h": {
+  "mean_rel_diff": 3.75e-05
+ },
+ "rho_200hPa_12h": {
+  "mean_rel_diff": 3.77e-05
+ },
+ "rho_500hPa_00h": {
+  "mean_rel_diff": 0.000136
+ },
+ "rho_500hPa_12h": {
+  "mean_rel_diff": 0.000136
+ },
+ "rho_50hPa_00h": {
+  "mean_rel_diff": -2.68e-05
+ },
+ "rho_50hPa_12h": {
+  "mean_rel_diff": -2.63e-05
+ },
+ "rho_850hPa_00h": {
+  "mean_rel_diff": 0.000141
+ },
+ "rho_850hPa_12h": {
+  "mean_rel_diff": 0.000141
+ },
+ "rlds_00h": {
+  "mean_rel_diff": 3.29e-08
+ },
+ "rlds_12h": {
+  "mean_rel_diff": -1.98e-08
+ },
+ "rlus_00h": {
+  "mean_rel_diff": 1.18e-07
+ },
+ "rlus_12h": {
+  "mean_rel_diff": 8.27e-08
+ },
+ "rlut_00h": {
+  "mean_rel_diff": 3.76e-08
+ },
+ "rlut_12h": {
+  "mean_rel_diff": 2.54e-08
+ },
+ "rsds_00h": {
+  "mean_rel_diff": 8.29e-08
+ },
+ "rsds_12h": {
+  "mean_rel_diff": 8.26e-09
+ },
+ "rsdt_00h": {
+  "mean_rel_diff": -4.96e-08
+ },
+ "rsdt_12h": {
+  "mean_rel_diff": 3.95e-08
+ },
+ "rsus_00h": {
+  "mean_rel_diff": 3.86e-08
+ },
+ "rsus_12h": {
+  "mean_rel_diff": 1.83e-07
+ },
+ "rsut_00h": {
+  "mean_rel_diff": 1.29e-07
+ },
+ "rsut_12h": {
+  "mean_rel_diff": -1.22e-07
+ },
+ "sic_00h": {
+  "mean_rel_diff": 0.00741
+ },
+ "sic_12h": {
+  "mean_rel_diff": 0.00741
+ },
+ "sit_00h": {
+  "mean_rel_diff": -8.81e-06
+ },
+ "sit_12h": {
+  "mean_rel_diff": -9.23e-06
+ },
+ "sse_t_soil_sl_box_soil0_00h": {
+  "mean_rel_diff": -0.00016
+ },
+ "sse_t_soil_sl_box_soil0_12h": {
+  "mean_rel_diff": -0.000164
+ },
+ "sse_t_soil_sl_box_soil3_00h": {
+  "mean_rel_diff": -0.000165
+ },
+ "ta_200hPa_00h": {
+  "mean_rel_diff": -3.29e-05
+ },
+ "ta_200hPa_12h": {
+  "mean_rel_diff": -3.31e-05
+ },
+ "ta_500hPa_00h": {
+  "mean_rel_diff": -0.00013
+ },
+ "ta_500hPa_12h": {
+  "mean_rel_diff": -0.000129
+ },
+ "ta_50hPa_00h": {
+  "mean_rel_diff": 3.37e-05
+ },
+ "ta_50hPa_12h": {
+  "mean_rel_diff": 3.31e-05
+ },
+ "ta_850hPa_00h": {
+  "mean_rel_diff": -0.000128
+ },
+ "ta_850hPa_12h": {
+  "mean_rel_diff": -0.000128
+ },
+ "tas_00h": {
+  "mean_rel_diff": -0.000154
+ },
+ "tas_12h": {
+  "mean_rel_diff": -0.000159
+ },
+ "to_surface_00h": {
+  "mean_rel_diff": -0.000109
+ },
+ "to_surface_12h": {
+  "mean_rel_diff": -0.000109
+ },
+ "ts_00h": {
+  "mean_rel_diff": -0.000159
+ },
+ "ts_12h": {
+  "mean_rel_diff": -0.000169
+ },
+ "w_200hPa_00h": {
+  "mean_rel_diff": -0.000336
+ },
+ "w_200hPa_12h": {
+  "mean_rel_diff": -0.0621
+ },
+ "w_500hPa_00h": {
+  "mean_rel_diff": 0.00558
+ },
+ "w_500hPa_12h": {
+  "mean_rel_diff": 0.000917
+ },
+ "w_50hPa_00h": {
+  "mean_rel_diff": 0.138
+ },
+ "w_50hPa_12h": {
+  "mean_rel_diff": -0.0142
+ },
+ "w_850hPa_00h": {
+  "mean_rel_diff": 0.00592
+ },
+ "w_850hPa_12h": {
+  "mean_rel_diff": 0.0099
+ }
+}
