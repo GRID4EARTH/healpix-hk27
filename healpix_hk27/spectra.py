@@ -100,6 +100,34 @@ class Spectra:
         return {"src": self.src, "dst": self.dst, "cross": self.cross, "res": self.res}
 
 
+def area_mean_rel_diff(
+    src_values: np.ndarray,
+    src_weights: np.ndarray | None,
+    src_mean: float | None,
+    cells: np.ndarray,
+) -> tuple[float, float, float | None]:
+    """Global means of a source field and of its HEALPix map, and their relative difference.
+
+    The source mean is ``src_mean`` if given (e.g. from a spectral field), else
+    the mean of ``src_values`` weighted by ``src_weights`` (the cell areas of
+    the source grid). The HEALPix mean is the plain mean of the cells, which
+    have equal areas. NaN are left out on both sides.
+
+    Use this, not ``monopole_rel_diff``, to check that a mean is kept: the
+    ``l = 0`` coefficient of a ring analysis at WGS84 latitudes is not the
+    equal-weight mean of the cells, and differs from it by up to about 0.7 %
+    for fields concentrated at high or low latitudes.
+    """
+    if src_mean is None:
+        y = np.asarray(src_values, float)
+        w = np.asarray(src_weights, float)
+        ok = np.isfinite(y)
+        src_mean = float((y[ok] * w[ok]).sum() / w[ok].sum())
+    dst_mean = float(np.nanmean(np.asarray(cells, float)))
+    rel = (dst_mean / src_mean - 1.0) if src_mean != 0 else None
+    return float(src_mean), dst_mean, rel
+
+
 def compare(a_src: np.ndarray, a_dst: np.ndarray, **meta) -> Spectra:
     """The four spectra of the coefficients of a source and of its HEALPix map."""
     a_src, a_dst = np.asarray(a_src), np.asarray(a_dst)
@@ -121,7 +149,9 @@ def summary(sp: Spectra, bands=DEFAULT_BANDS) -> dict:
         its ``2l + 1`` modes: the relative variance of the difference map
         (without its mean)
     ``monopole_rel_diff``
-        relative difference of the global means (``l = 0``)
+        relative difference of the ``l = 0`` coefficients. It is not the
+        change of the global mean on WGS84 HEALPix cells: see
+        :func:`area_mean_rel_diff`
     per band: ``transfer`` and ``res_over_src`` (power-weighted), and the
     smallest ``coherence``
     """
