@@ -16,14 +16,18 @@ source, with the method of [`docs/method.md`](../method.md).
 
 ## Summary
 
-| Method             | Spectra | Residual / source power   | Median transfer at l = 100, 300, 450, 600 | Median coherence at the same l |
-| ------------------ | ------: | ------------------------- | ----------------------------------------- | ------------------------------ |
-| `sht`              |      40 | ≤ 7e-8                    | 1.000, 1.000, 1.000, 1.000                | 1.000, 1.000, 1.000, 1.000     |
-| `sht_spin1`        |      24 | ≤ 3e-9                    | 1.000, 1.000, 1.000, 1.000                | 1.000, 1.000, 1.000, 1.000     |
-| `psf`              |      70 | median 5e-3, 90 % < 2e-2  | 1.018, 1.154, 1.300, 1.303                | 0.9999, 0.997, 0.982, 0.918    |
-| `psf_conservative` |      40 | median 4e-3, 90 % < 2e-2  | 1.018, 1.159, 1.332, 1.369                | 1.000, 0.999, 0.992, 0.953     |
+| Method             | Spectra | Residual / source power  | Median transfer at l = 100, 300, 450, 600 | Median coherence at the same l |
+| ------------------ | ------: | ------------------------ | ----------------------------------------- | ------------------------------ |
+| `sht`              |      40 | ≤ 7e-8                   | 1.000, 1.000, 1.000, 1.000                | 1.000, 1.000, 1.000, 1.000     |
+| `sht_spin1`        |      24 | ≤ 3e-9                   | 1.000, 1.000, 1.000, 1.000                | 1.000, 1.000, 1.000, 1.000     |
+| `psf`              |      70 | median 5e-3, 90 % < 2e-2 | 1.018, 1.155, 1.305, 1.318                | 0.9999, 0.997, 0.984, 0.923    |
+| `psf_conservative` |      40 | median 4e-3, 90 % < 2e-2 | 1.018, 1.159, 1.332, 1.369                | 1.000, 0.999, 0.992, 0.953     |
 
 ![Median transfer and coherence by method](transfer_by_method.png)
+
+The medians leave out the 4 spectra of fields with a mask. The `psf` count in
+the legend (78) includes the 12 fields that are zero everywhere, which have no
+curve.
 
 ## What this means for users
 
@@ -83,17 +87,17 @@ The figure of one field shows four things:
 - **top:** the source, cross and residual spectra;
 - **bottom:** the transfer, the coherence and the residual / source ratio.
 
-| Field                                                      | Method             |
-| ---------------------------------------------------------- | ------------------ |
-| [`tas` 00 UTC](tas_00h.png)                                | `sht`              |
-| [`pres_msl` 00 UTC](pres_msl_00h.png)                      | `sht`              |
-| [wind at 500 hPa, E part](wind_E_500hPa_00h.png)           | `sht_spin1`        |
-| [wind at 500 hPa, B part](wind_B_500hPa_00h.png)           | `sht_spin1`        |
-| [10 m wind, B part](wind_10m_B_00h.png)                    | `sht_spin1`        |
-| [`huss` 00 UTC](huss_00h.png)                              | `psf`              |
-| [`hus` 850 hPa](hus_850hPa_00h.png)                        | `psf`              |
-| [`sic` 00 UTC](sic_00h.png)                                | `psf`, masked      |
-| [`pr` 00 UTC](pr_00h.png)                                  | `psf_conservative` |
+| Field                                            | Method             |
+| ------------------------------------------------ | ------------------ |
+| [`tas` 00 UTC](tas_00h.png)                      | `sht`              |
+| [`pres_msl` 00 UTC](pres_msl_00h.png)            | `sht`              |
+| [wind at 500 hPa, E part](wind_E_500hPa_00h.png) | `sht_spin1`        |
+| [wind at 500 hPa, B part](wind_B_500hPa_00h.png) | `sht_spin1`        |
+| [10 m wind, B part](wind_10m_B_00h.png)          | `sht_spin1`        |
+| [`huss` 00 UTC](huss_00h.png)                    | `psf`              |
+| [`hus` 850 hPa](hus_850hPa_00h.png)              | `psf`              |
+| [`sic` 00 UTC](sic_00h.png)                      | `psf`, masked      |
+| [`pr` 00 UTC](pr_00h.png)                        | `psf_conservative` |
 
 ## How it was made
 
