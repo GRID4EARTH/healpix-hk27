@@ -115,7 +115,7 @@ lat, d, ocean = z["lat"].astype(float), z["d"].astype(float), z["ocean"]
 lon = (z["lon"].astype(float) + 180) % 360 - 180
 ut, vt = z["u_t"].astype(float), z["v_t"].astype(float)
 M = {
-    "vector PSF, lam = 0 (as ERA5 HK27)": (z["vu"], z["vv"], ORANGE, "-"),
+    "vector PSF, lam = 0 (code default)": (z["vu"], z["vv"], ORANGE, "-"),
     "PSF per component, lam = 0": (z["cu"], z["cv"], OCHRE, "--"),
     "vector PSF, lam = 0.01": (z["du"], z["dv"], GREEN, "-"),
 }
@@ -298,7 +298,7 @@ region_map(
     "Synthetic current off Norway (grey: land or no value)",
     [
         ("true current", "truth"),
-        ("vector PSF, lam = 0", "vector PSF, lam = 0 (as ERA5 HK27)"),
+        ("vector PSF, lam = 0", "vector PSF, lam = 0 (code default)"),
         ("vector PSF, lam = 0.01", "vector PSF, lam = 0.01"),
     ],
 )
@@ -307,7 +307,7 @@ region_map(
     "currents_map_pacific.png",
     "Synthetic current, North Pacific across 41.8° N",
     [
-        ("vector PSF, lam = 0", "vector PSF, lam = 0 (as ERA5 HK27)"),
+        ("vector PSF, lam = 0", "vector PSF, lam = 0 (code default)"),
         ("vector PSF, lam = 0.01", "vector PSF, lam = 0.01"),
     ],
 )
