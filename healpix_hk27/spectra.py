@@ -101,7 +101,10 @@ class Spectra:
 
 
 def area_mean_rel_diff(
-    src_values: np.ndarray, src_weights: np.ndarray | None, src_mean: float | None, cells: np.ndarray
+    src_values: np.ndarray,
+    src_weights: np.ndarray | None,
+    src_mean: float | None,
+    cells: np.ndarray,
 ) -> tuple[float, float, float | None]:
     """Global means of a source field and of its HEALPix map, and their relative difference.
 

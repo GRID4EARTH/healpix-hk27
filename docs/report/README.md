@@ -38,7 +38,7 @@ The table of [every variable](variables.md) gives the numbers for each one.
 | `sht`              | spherical harmonic transform, scalar          | 40 spectra: temperature, pressure, geopotential, `w`, density, ozone column         | **Exact.** Residual ≤ 7e-8 of the source power, at every scale.                                                              |
 | `sht_spin1`        | spin-1 transform, vectors                     | 24 spectra (E and B): wind at 4 levels, 10 m wind, surface stress                   | **Exact,** in E and B. Residual ≤ 3e-9.                                                                                      |
 | `psf`              | point-spread-function fit, optionally bounded | 82 spectra (12 of empty fields): humidity, clouds, hydrometeors, soil, sea ice, SST | **Same large scales, sharpened small scales.** Transfer 1.02 at l = 100, 1.3 at l = 450–600; coherence ≥ 0.98 up to l = 450. |
-| `psf_conservative` | PSF fit that keeps the integral               | 40 spectra: precipitation, fluxes, radiation, runoff, snow                          | As `psf`; global means kept exactly (to 1e-6).                                                             |
+| `psf_conservative` | PSF fit that keeps the integral               | 40 spectra: precipitation, fluxes, radiation, runoff, snow                          | As `psf`; global means kept exactly (to 1e-6).                                                                               |
 
 ![Median transfer and coherence by method](transfer_by_method.png)
 
@@ -301,12 +301,12 @@ The bounded, non-conservative fit raises the global mean of fields that are
 zero almost everywhere. Where the deconvolution would go negative, the bound
 cuts it off, and what it cuts is only on one side.
 
-| Field | Relative change of the global mean, 00 and 12 UTC |
-| --- | ---: |
-| `cl` at 50 hPa | +28.6 % (00 UTC; the field is zero at 12 UTC) |
-| `cli` at 50 hPa | +15.4 % (00 UTC; zero at 12 UTC) |
-| `qr` at 500 hPa | +5.5 %, +7.3 % |
-| `clw` at 850 hPa | +1.2 %, +1.0 % |
+| Field            | Relative change of the global mean, 00 and 12 UTC |
+| ---------------- | ------------------------------------------------: |
+| `cl` at 50 hPa   |     +28.6 % (00 UTC; the field is zero at 12 UTC) |
+| `cli` at 50 hPa  |                  +15.4 % (00 UTC; zero at 12 UTC) |
+| `qr` at 500 hPa  |                                    +5.5 %, +7.3 % |
+| `clw` at 850 hPa |                                    +1.2 %, +1.0 % |
 
 The means are area-weighted means: Gauss weights on the source, the plain
 mean of the equal-area cells on HEALPix (section 7.2 says why).
@@ -408,13 +408,13 @@ The table gives the smallest coherence with the ERA5 source in the bands
 `l` 51–200 / 201–400 / 401–500, at 00 UTC, for the trial and for a re-run
 with healpix-resample 2026.12.1 at three dampings (`lam`).
 
-| Field | Trial store | 2026.12.1, `lam = 0` | `lam = 1e-3` | `lam = 1e-2` |
-| --- | --- | --- | --- | --- |
-| `hus` at 850 hPa | 0.9999 / 0.997 / 0.989 | 0.91 / 0.52 / 0.24 | 0.9999 / 0.996 / 0.983 | 0.9999 / 0.997 / 0.988 |
-| `pr` | 0.9997 / 0.996 / 0.985 | 0.93 / 0.79 / 0.66 | 0.9994 / 0.990 / 0.966 | 0.9996 / 0.994 / 0.979 |
-| `hydro_weq_snow_box` | 0.996 / 0.977 / 0.949 | 0.54 / 0.42 / 0.38 | 0.989 / 0.945 / 0.844 | 0.995 / 0.968 / 0.928 |
-| `sic` | 0.986 / 0.911 / 0.823 | 0.976 / 0.82 / 0.69 | 0.986 / 0.897 / 0.794 | 0.986 / 0.909 / 0.816 |
-| `to_surface` (no bounds) | 0.984 / 0.908 / 0.829 | same | same | same |
+| Field                    | Trial store            | 2026.12.1, `lam = 0` | `lam = 1e-3`           | `lam = 1e-2`           |
+| ------------------------ | ---------------------- | -------------------- | ---------------------- | ---------------------- |
+| `hus` at 850 hPa         | 0.9999 / 0.997 / 0.989 | 0.91 / 0.52 / 0.24   | 0.9999 / 0.996 / 0.983 | 0.9999 / 0.997 / 0.988 |
+| `pr`                     | 0.9997 / 0.996 / 0.985 | 0.93 / 0.79 / 0.66   | 0.9994 / 0.990 / 0.966 | 0.9996 / 0.994 / 0.979 |
+| `hydro_weq_snow_box`     | 0.996 / 0.977 / 0.949  | 0.54 / 0.42 / 0.38   | 0.989 / 0.945 / 0.844  | 0.995 / 0.968 / 0.928  |
+| `sic`                    | 0.986 / 0.911 / 0.823  | 0.976 / 0.82 / 0.69  | 0.986 / 0.897 / 0.794  | 0.986 / 0.909 / 0.816  |
+| `to_surface` (no bounds) | 0.984 / 0.908 / 0.829  | same                 | same                   | same                   |
 
 - With `lam = 0`, the bounded loop of the release stops at its limit of 1000
   iterations.
@@ -447,13 +447,13 @@ HEALPix alike. This is ERA5, not the conversion.
 
 ## 9. Action plan
 
-| # | Problem | Evidence | Fix | Where | Status |
-| --- | --- | --- | --- | --- | --- |
-| 1 | The bounded PSF fit of healpix-resample 2026.12.1 is noisy and not reproducible without damping | §7.4: coherence 0.52 for `hus` at `l` 201–400, against 0.997 in the trial | find the change since `f9f141b`; a regression test on an underdetermined bounded fit | [healpix-resample#182](https://github.com/GRID4EARTH/healpix-resample/issues/182) | in progress |
-| 2 | No damping in the conversion (`PSF_LAM = 0`) | §6: stripes in the polar caps; §7.4 | `PSF_LAM = 1e-2`, scalars and vectors | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183) | proposed |
-| 3 | Means of sparse hydrometeors raised by the bounded non-conservative fit | §7.1: `cl` at 50 hPa +28.6 % | `psf_conservative` for `cl`, `cli`, `clw`, `qr`, `qs`; check `cl` at 50 hPa (large-scale coherence 0.87) | [healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182) | proposed, tested |
-| 4 | The mean check used `l = 0` | §7.2: false −0.8 % on snow | area-weighted means | [healpix-hk27#7](https://github.com/GRID4EARTH/healpix-hk27/issues/7) | done |
-| 5 | A new trial with 1 to 3 | — | re-run the day on the hub, then this report on it | healpix-pipeline (announcement issue first; trials under `public/trials/`) | after 1 to 3 |
+| #   | Problem                                                                                         | Evidence                                                                  | Fix                                                                                                      | Where                                                                             | Status           |
+| --- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------- |
+| 1   | The bounded PSF fit of healpix-resample 2026.12.1 is noisy and not reproducible without damping | §7.4: coherence 0.52 for `hus` at `l` 201–400, against 0.997 in the trial | find the change since `f9f141b`; a regression test on an underdetermined bounded fit                     | [healpix-resample#182](https://github.com/GRID4EARTH/healpix-resample/issues/182) | in progress      |
+| 2   | No damping in the conversion (`PSF_LAM = 0`)                                                    | §6: stripes in the polar caps; §7.4                                       | `PSF_LAM = 1e-2`, scalars and vectors                                                                    | [healpix-convert#183](https://github.com/GRID4EARTH/healpix-convert/issues/183)   | proposed         |
+| 3   | Means of sparse hydrometeors raised by the bounded non-conservative fit                         | §7.1: `cl` at 50 hPa +28.6 %                                              | `psf_conservative` for `cl`, `cli`, `clw`, `qr`, `qs`; check `cl` at 50 hPa (large-scale coherence 0.87) | [healpix-convert#182](https://github.com/GRID4EARTH/healpix-convert/issues/182)   | proposed, tested |
+| 4   | The mean check used `l = 0`                                                                     | §7.2: false −0.8 % on snow                                                | area-weighted means                                                                                      | [healpix-hk27#7](https://github.com/GRID4EARTH/healpix-hk27/issues/7)             | done             |
+| 5   | A new trial with 1 to 3                                                                         | —                                                                         | re-run the day on the hub, then this report on it                                                        | healpix-pipeline (announcement issue first; trials under `public/trials/`)        | after 1 to 3     |
 
 Items 1 to 3 change the conversion, so the published trial is not
 re-written: a new trial will be made and checked with this report, and
