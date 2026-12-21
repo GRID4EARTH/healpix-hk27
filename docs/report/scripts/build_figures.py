@@ -356,6 +356,8 @@ for key, title in CRIT.items():
 
 # ── 4. the variable table ───────────────────────────────────────────────────
 res = json.loads((REP / "results.json").read_text())
+means_path = REP / "data" / "means.json"
+MEANS = json.loads(means_path.read_text()) if means_path.exists() else {}
 rows = {}
 for k, v in res.items():
     if "error" in v:
@@ -396,8 +398,9 @@ for k, v in res.items():
     r["t3"].append(b[(201, 400)]["transfer"])
     r["t4"].append(b[(401, 500)]["transfer"])
     r["coh"].append(min(b[(1, 50)]["coherence_min"], b[(51, 200)]["coherence_min"]))
-    if v["monopole_rel_diff"] is not None:
-        r["mono"].append(v["monopole_rel_diff"])
+    mean_rel = v.get("mean_rel_diff", MEANS.get(k, {}).get("mean_rel_diff"))
+    if mean_rel is not None:
+        r["mono"].append(mean_rel)
     r["masked"] = max(r["masked"], v.get("masked_source") or v.get("masked") or 0)
 
 order = ["sht", "sht_spin1", "psf", "psf_conservative"]
@@ -436,7 +439,7 @@ for name, r in sorted(rows.items(), key=lambda kv: (order.index(kv[1]["method"])
     "- **Residual / source:** the worst value over hours and levels; the power of source − HEALPix over the power of the source, for l = 1 to 639.\n"
     "- **Transfer:** the median over hours and levels, in each band of l.\n"
     "- **Coherence:** the minimum over l ≤ 200, hours and levels.\n"
-    "- **Global mean:** the change of the mean (l = 0) with the largest magnitude.\n"
+    "- **Global mean:** the relative change of the area-weighted global mean with the largest magnitude (Gauss weights on the source, equal-area cells on HEALPix; see section 7.2 of the report). Vector pairs have none.\n"
     "- Wind (`wind`, `wind_10m`) and surface stress (`surface_stress`) are vector pairs, checked in E and B.\n\n"
     + "\n".join(lines)
     + "\n",

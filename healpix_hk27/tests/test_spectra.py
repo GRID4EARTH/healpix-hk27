@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from healpix_hk27.spectra import compare, cross_cl, ell_of, lmax_of, summary
+from healpix_hk27.spectra import area_mean_rel_diff, compare, cross_cl, ell_of, lmax_of, summary
 
 
 def random_alm(lmax, rng, slope=2.0):
@@ -62,3 +62,18 @@ def test_a_beam_shows_as_transfer():
     np.testing.assert_allclose(sp.transfer[1:], want[1:], rtol=1e-12)
     # a pure smoothing keeps the coherence at 1
     np.testing.assert_allclose(sp.coherence[1:], 1.0, rtol=1e-12)
+
+
+def test_area_mean_rel_diff_weights_and_nan():
+    y = np.array([1.0, 3.0, np.nan])
+    w = np.array([3.0, 1.0, 5.0])
+    src, dst, rel = area_mean_rel_diff(y, w, None, np.array([1.5, np.nan, 1.5]))
+    assert src == pytest.approx(1.5)
+    assert dst == pytest.approx(1.5)
+    assert rel == pytest.approx(0.0)
+
+
+def test_area_mean_rel_diff_given_source_mean_and_zero():
+    _, _, rel = area_mean_rel_diff(None, None, 2.0, np.array([2.2, 2.2]))
+    assert rel == pytest.approx(0.1)
+    assert area_mean_rel_diff(None, None, 0.0, np.zeros(3))[2] is None

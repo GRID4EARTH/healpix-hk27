@@ -37,6 +37,8 @@ def record(check, out: Path, results: dict) -> dict:
         variable=check.variable, method=check.method, hour=check.hour, level=check.level,
         masked_source=check.masked_source, masked_healpix=check.masked_healpix,
     )  # fmt: skip
+    if check.mean_rel_diff is not None:
+        s["mean_rel_diff"] = check.mean_rel_diff
     results[check.key] = s
     np.savez_compressed(out / f"{check.key}.npz", **check.spectra.as_dict())
     masked = max(check.masked_source, check.masked_healpix)

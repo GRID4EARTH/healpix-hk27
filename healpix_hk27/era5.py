@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-from healpix_hk27.spectra import Spectra, compare
+from healpix_hk27.spectra import Spectra, area_mean_rel_diff, compare
 
 LMAX = 639
 LEVEL = 8
@@ -90,6 +90,8 @@ class Check:
     spectra: Spectra
     masked_source: float = 0.0
     masked_healpix: float = 0.0
+    #: relative change of the global mean, area-weighted (scalar fields only)
+    mean_rel_diff: float | None = None
 
 
 class ERA5Checker:
@@ -212,11 +214,32 @@ class ERA5Checker:
             )
         return _np(e), _np(b)
 
-    def healpix_alm(self, name: str, hour: int, level_index):
+    def healpix_alm(self, name: str, hour: int, level_index, cells=None):
+        """Coefficients of a HEALPix field (read from the store unless ``cells``
+        is given), and its masked fraction."""
         import torch
 
-        x, frac = zero_fill(self.tiles.field(name, hour, level_index))
+        if cells is None:
+            cells = self.tiles.field(name, hour, level_index)
+        x, frac = zero_fill(cells)
         return _np(self.healpix.map2alm(torch.as_tensor(x), n_iter=N_ITER_HEALPIX)), frac
+
+    def means(self, name: str, hour: int, level_index, cells=None):
+        """Area-weighted global means of the source and HEALPix fields, and
+        their relative difference (see :func:`~healpix_hk27.spectra.area_mean_rel_diff`)."""
+        import torch
+        from healpix_convert.converters import era5_hk27 as conv
+
+        var = self.variable(name)
+        values = self.source._source_values(name, self._valid(hour), level_index)
+        src_mean = None
+        if var["formula"] is None and var["sources"][0]["repr"] == "sh":
+            alm = conv._truncate(torch.as_tensor(conv.ecmwf_to_alm(values)), self.lmax)
+            src_mean = float(_np(alm)[0].real / np.sqrt(4 * np.pi))
+        if cells is None:
+            cells = self.tiles.field(name, hour, level_index)
+        weights = None if src_mean is not None else np.asarray(self.source._gauss_area())
+        return area_mean_rel_diff(values, weights, src_mean, cells)
 
     def healpix_alm_vector(self, u_name: str, v_name: str, hour: int, level_index):
         import torch
@@ -232,11 +255,13 @@ class ERA5Checker:
     def check_scalar(self, name: str, hour: int, level: tuple = (None, None)) -> Check:
         label, index = level
         a_src, f_src = self.source_alm(name, hour, index)
-        a_dst, f_dst = self.healpix_alm(name, hour, index)
+        cells = self.tiles.field(name, hour, index)
+        a_dst, f_dst = self.healpix_alm(name, hour, index, cells=cells)
+        *_, mean_rel = self.means(name, hour, index, cells=cells)
         key = f"{name}{'_' + label if label else ''}_{hour:02d}h"
         return Check(
             key, name, self.variable(name)["method"], hour, label,
-            compare(a_src, a_dst), f_src, f_dst,
+            compare(a_src, a_dst), f_src, f_dst, mean_rel,
         )  # fmt: skip
 
     def check_vector(self, pair: str, hour: int, level: tuple = (None, None)) -> list[Check]:
