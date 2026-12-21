@@ -16,5 +16,5 @@
 - The notebooks run on the JupyterHub, with outputs, in `docs/report/notebooks`; a Gridlook link to the trial (#3).
 - `ERA5Checker.means` and `Check.mean_rel_diff`: the change of the area-weighted global mean, in `results.json` as `mean_rel_diff`; the `l = 0` coefficient is not the mean of WGS84 cells (#7).
 - Report: snow water is not biased; bounded fits not reproducible with healpix-resample 2026.12.1; damping and conservative tests; action plan (#7).
-- Report: the trial's bounded fields are `lam = 0.03` fits from a local retry patch, not a healpix-resample regression; section 7.4 and the action plan corrected (#9).
+- Report: the trial's bounded fields are `lam = 0.03` fits from the retry of healpix-convert `b069176` (#11), not a healpix-resample regression; section 7.4 and the action plan corrected (#9).
 - Full validation report in `docs/report`: a table of every variable, figures per conversion method, the coasts of the masked fields, a masked-vector test of the PSF resampler, and the critical cases (#5).
