@@ -1,0 +1,64 @@
+[project]
+name = "healpix-hk27"
+description = "HK27 data on HEALPix: consistency checks of the regridded fields against their source, and validation notebooks"
+readme = "README.md"
+requires-python = ">= 3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "GRID4EARTH" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = [
+  "numpy>=2",
+  "matplotlib",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+# spherical harmonic transforms on the source grid and on HEALPix
+sht = ["torch", "healpix-analyse>=2026.12.3"]
+# reading the tiled HEALPix stores on the grid4earth bucket
+store = ["s3fs", "zarr>=3"]
+# the ERA5 source, read with the code of the conversion (healpix-convert, commit of the trial)
+era5 = [
+  "healpix-hk27[sht,store]",
+  "healpix-convert @ git+https://github.com/GRID4EARTH/healpix-convert@cce412be6ab4dcf8204ee495a1469fd797903faf",
+  "eccodes",
+  "cdsapi",
+]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/GRID4EARTH/healpix-hk27"
+Issues = "https://github.com/GRID4EARTH/healpix-hk27/issues"
+
+[build-system]
+requires = ["setuptools>=64.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["healpix_hk27*"]
+
+[tool.setuptools_scm]
+fallback_version = "9999"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [".git", "build", "dist", "__pycache__", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["healpix_hk27/tests"]

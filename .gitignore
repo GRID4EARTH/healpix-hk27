@@ -1,0 +1,23 @@
+# editor files
+*~
+\#*\#
+
+# python bytecode
+*.py[co]
+__pycache__/
+
+# install artifacts
+/build
+/dist
+/*.egg-info
+
+# tools
+.ipynb_checkpoints/
+.pytest_cache
+.prettier_cache
+.ruff_cache
+.cache
+
+# data and outputs of the notebooks
+*.grib
+/report/
