@@ -15,7 +15,7 @@ def random_alm(lmax, rng, slope=2.0):
 def test_lmax_of():
     assert lmax_of(ell_of(17).size) == 17
     with pytest.raises(ValueError):
-        lmax_of(10)
+        lmax_of(11)  # not a triangular number
 
 
 def test_cross_cl_matches_a_direct_sum():
