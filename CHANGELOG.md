@@ -14,3 +14,4 @@
 - `python -m healpix_hk27.validate`: the check of every variable, as a report (figures, spectra, `results.json`).
 - Method page and four validation notebooks: method, scalar fields, vector fields, all variables (#1).
 - The notebooks run on the JupyterHub, with outputs, in `docs/report/notebooks`; a Gridlook link to the trial (#3).
+- Full validation report in `docs/report`: a table of every variable, figures per conversion method, the coasts of the masked fields, a masked-vector test of the PSF resampler, and the critical cases (#5).
