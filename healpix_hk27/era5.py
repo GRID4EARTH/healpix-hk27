@@ -36,6 +36,7 @@ LEVEL = 8
 N_ITER_HEALPIX = 3
 #: radius of the IFS sphere, metres
 IFS_RADIUS = 6_371_229.0
+ALL_HOURS = tuple(range(24))
 
 
 def source_class():
@@ -45,7 +46,7 @@ def source_class():
     class HoursSource(ERA5HK27Source):
         """ERA5HK27Source for some hours only (``hours_of_day``)."""
 
-        def __init__(self, *args, hours_of_day=tuple(range(24)), **kwargs):
+        def __init__(self, *args, hours_of_day=ALL_HOURS, **kwargs):
             self.hours_of_day = tuple(int(h) for h in hours_of_day)
             super().__init__(*args, **kwargs)
 
@@ -195,10 +196,12 @@ class ERA5Checker:
             level = self.source.pressure_levels[level_index]
             vo_src, d_src = var["sources"]
             alm_vo = conv._truncate(
-                torch.as_tensor(conv.ecmwf_to_alm(self.source._read(vo_src, valid, level))), self.lmax
+                torch.as_tensor(conv.ecmwf_to_alm(self.source._read(vo_src, valid, level))),
+                self.lmax,
             )
             alm_d = conv._truncate(
-                torch.as_tensor(conv.ecmwf_to_alm(self.source._read(d_src, valid, level))), self.lmax
+                torch.as_tensor(conv.ecmwf_to_alm(self.source._read(d_src, valid, level))),
+                self.lmax,
             )
             e, b = curl_div_to_eb(alm_curl=alm_vo, alm_div=alm_d, radius=IFS_RADIUS)
         else:

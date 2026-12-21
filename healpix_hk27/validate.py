@@ -40,7 +40,9 @@ def record(check, out: Path, results: dict) -> dict:
     results[check.key] = s
     np.savez_compressed(out / f"{check.key}.npz", **check.spectra.as_dict())
     masked = max(check.masked_source, check.masked_healpix)
-    title = f"{check.key}  [{check.method}" + (f", masked {100 * masked:.0f}%" if masked else "") + "]"
+    title = (
+        f"{check.key}  [{check.method}" + (f", masked {100 * masked:.0f}%" if masked else "") + "]"
+    )
     fig = plot_spectra(check.spectra, title)
     fig.savefig(out / f"{check.key}.png", dpi=110)
     plt.close(fig)
@@ -69,7 +71,11 @@ def main(argv=None) -> None:
     for kind, name, hour, level in checker.plan(variables):
         label = level[0]
         stem = f"{name}{'_' + label if label else ''}_{hour:02d}h"
-        keys = [stem] if kind == "scalar" else [stem.replace(name, f"{name}_E", 1), stem.replace(name, f"{name}_B", 1)]
+        keys = (
+            [stem]
+            if kind == "scalar"
+            else [stem.replace(name, f"{name}_E", 1), stem.replace(name, f"{name}_B", 1)]
+        )
         if all(k in results for k in keys):
             continue
         try:

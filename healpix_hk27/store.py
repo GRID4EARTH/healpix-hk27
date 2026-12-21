@@ -74,7 +74,9 @@ class TileSet:
         from zarr.storage import FsspecStore
 
         if tile not in self._groups:
-            store = FsspecStore(self.fs, path=f"{self.root}/{self.stem.format(tile)}", read_only=True)
+            store = FsspecStore(
+                self.fs, path=f"{self.root}/{self.stem.format(tile)}", read_only=True
+            )
             self._groups[tile] = zarr.open_group(store, mode="r")
         return self._groups[tile]
 

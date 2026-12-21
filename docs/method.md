@@ -30,11 +30,11 @@ Both fields are expanded on the same spherical harmonic basis, up to
 The two grids differ, but the coefficients share one basis. The four spectra
 are therefore computed from the coefficients, without regridding either map:
 
-| Spectrum | Formula | Meaning |
-|---|---|---|
-| source | `C_src(l) = Σ_m \|a_lm\|² / (2l+1)` | the power of the source at each scale |
-| HEALPix | `C_dst(l) = Σ_m \|b_lm\|² / (2l+1)` | the power of the HEALPix map at each scale |
-| cross | `C_x(l) = Σ_m Re(a_lm b_lm*) / (2l+1)` | the power the two have in common |
+| Spectrum | Formula                                    | Meaning                                      |
+| -------- | ------------------------------------------ | -------------------------------------------- |
+| source   | `C_src(l) = Σ_m \|a_lm\|² / (2l+1)`        | the power of the source at each scale        |
+| HEALPix  | `C_dst(l) = Σ_m \|b_lm\|² / (2l+1)`        | the power of the HEALPix map at each scale   |
+| cross    | `C_x(l) = Σ_m Re(a_lm b_lm*) / (2l+1)`     | the power the two have in common             |
 | residual | `C_res(l) = Σ_m \|a_lm − b_lm\|² / (2l+1)` | the power of the difference source − HEALPix |
 
 Note that `C_res = C_src + C_dst − 2 C_x`.
@@ -55,6 +55,7 @@ written as east and north components. A vector field is not two independent
 scalars: near the poles the east and north directions turn quickly.
 
 These pairs are therefore checked in **spin 1**. The pair is split into:
+
 - an **E** (curl-free, "divergent") part;
 - a **B** (divergence-free, "rotational") part.
 
@@ -75,11 +76,11 @@ with each result.
 
 Each variable carries its method in the attribute `resampling:method`.
 
-| Method | How the field was made | What the check should show |
-|---|---|---|
-| `sht`, `sht_spin1` | analysis of the source to `lmax = 639`, then synthesis at the HEALPix cell centres | transfer 1 and residual close to zero at every scale: this checks the conversion itself (ring geometry, truncation, WGS84 latitudes) |
-| `psf` | a least-squares fit of cell values (healpix-resample `PSFResampler`), bounded to the physical range of the variable (`clip`) | transfer close to 1 at large scales. Departures grow towards the cell size (l of a few hundred), where the cells cannot hold the source scales. |
-| `psf_conservative` | the same, keeping the integral of the field | the same as `psf`, with the global mean (`l = 0`) kept |
+| Method             | How the field was made                                                                                                       | What the check should show                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sht`, `sht_spin1` | analysis of the source to `lmax = 639`, then synthesis at the HEALPix cell centres                                           | transfer 1 and residual close to zero at every scale: this checks the conversion itself (ring geometry, truncation, WGS84 latitudes)            |
+| `psf`              | a least-squares fit of cell values (healpix-resample `PSFResampler`), bounded to the physical range of the variable (`clip`) | transfer close to 1 at large scales. Departures grow towards the cell size (l of a few hundred), where the cells cannot hold the source scales. |
+| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the global mean (`l = 0`) kept                                                                                          |
 
 ## Limits
 

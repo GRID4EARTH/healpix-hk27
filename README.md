@@ -8,6 +8,7 @@ variables, hourly and daily, on 25 pressure levels.
 
 This package lets a user of these data check, variable by variable, how the
 HEALPix fields compare with the ERA5 fields they were made from.
+
 - [`docs/method.md`](docs/method.md) explains the method and how to read its
   figures.
 - [`docs/report`](docs/report) gives the results for the trial day.
@@ -18,6 +19,7 @@ HEALPix fields compare with the ERA5 fields they were made from.
 For each variable, the source field and the HEALPix map are expanded on the
 same spherical harmonic basis (to `l = 639`, the ERA5 truncation). Four
 spectra are compared:
+
 - the source spectrum;
 - the HEALPix spectrum;
 - their **cross-spectrum**;
@@ -30,12 +32,12 @@ added (**residual**), and whether the differences are a mere smoothing
 
 ## Notebooks
 
-| Notebook | What it shows | Needs |
-|---|---|---|
-| [`01-method.ipynb`](notebooks/01-method.ipynb) | the four spectra on synthetic fields: an exact copy, a smoothed copy, a noisy copy | `pip install "healpix-hk27[sht]"`, any machine |
-| [`02-scalar-field.ipynb`](notebooks/02-scalar-field.ipynb) | ERA5 `tas`, `hus` and `pr`: HEALPix against the source | the `era5` extra, ERA5 GRIB files (CDS account) |
-| [`03-vector-field.ipynb`](notebooks/03-vector-field.ipynb) | the 10 m wind and the 500 hPa wind, E and B | as above |
-| [`04-all-variables.ipynb`](notebooks/04-all-variables.ipynb) | the results for every variable, by resampling method | a report from `healpix_hk27.validate` (the one in [`docs/report`](docs/report) by default) |
+| Notebook                                                     | What it shows                                                                      | Needs                                                                                      |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [`01-method.ipynb`](notebooks/01-method.ipynb)               | the four spectra on synthetic fields: an exact copy, a smoothed copy, a noisy copy | `pip install "healpix-hk27[sht]"`, any machine                                             |
+| [`02-scalar-field.ipynb`](notebooks/02-scalar-field.ipynb)   | ERA5 `tas`, `hus` and `pr`: HEALPix against the source                             | the `era5` extra, ERA5 GRIB files (CDS account)                                            |
+| [`03-vector-field.ipynb`](notebooks/03-vector-field.ipynb)   | the 10 m wind and the 500 hPa wind, E and B                                        | as above                                                                                   |
+| [`04-all-variables.ipynb`](notebooks/04-all-variables.ipynb) | the results for every variable, by resampling method                               | a report from `healpix_hk27.validate` (the one in [`docs/report`](docs/report) by default) |
 
 ## Installation
 
@@ -59,6 +61,7 @@ python -m healpix_hk27.validate --grib-dir grib --out report --hours 0 12 --down
 ```
 
 The command writes, for each variable, level and hour:
+
 - one figure (`KEY.png`);
 - the spectra (`KEY.npz`);
 - one entry in `results.json`.

@@ -130,9 +130,9 @@ def summary(sp: Spectra, bands=DEFAULT_BANDS) -> dict:
     src0 = np.sqrt(max(sp.src[0], 0.0))
     out = {
         "res_over_src_total": float((sp.res * w)[1:].sum() / (sp.src * w)[1:].sum()),
-        "monopole_rel_diff": float((np.sqrt(max(sp.dst[0], 0.0)) - src0) / src0)
-        if src0 > 0
-        else None,
+        "monopole_rel_diff": (
+            float((np.sqrt(max(sp.dst[0], 0.0)) - src0) / src0) if src0 > 0 else None
+        ),
         "bands": [],
     }
     coh = sp.coherence
