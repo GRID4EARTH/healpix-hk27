@@ -11,19 +11,17 @@ HEALPix fields compare with the ERA5 fields they were made from.
 
 - [`docs/method.md`](docs/method.md) explains the method and how to read its
   figures.
-- [`docs/report`](docs/report) gives the results for the trial day: a
+- [`docs/report`](docs/report) gives the results for the week 2024-09-01 to 07: a
   [table of every variable](docs/report/variables.md), the coasts, masked
-  vectors and the critical cases.
-- The [notebooks](notebooks) run the checks. Copies run on the GRID4EARTH
-  JupyterHub, with their outputs, are in
-  [`docs/report/notebooks`](docs/report/notebooks).
+  vectors, the global means and the daily fields.
+- The [notebooks](notebooks) run the checks.
 
 ## Viewing the data
 
-The ERA5 HK27 trial (2024-09-03, hourly fields) opens in **Gridlook**, a web
+The ERA5 HK27 week (2024-09-01 to 07, hourly fields) opens in **Gridlook**, a web
 viewer for HEALPix data:
 
-<https://grid4earth.eu/gridlook-preview/#icechunk+https://data.grid4earth.eu/trials/jmdelouis-2026-12-14-era5-hk27/converted-mosaic/reanalysis-era5-hk27/p2026-12-01/ERA5_HK27_20240903_20240903.icechunk/PT1H>
+<https://grid4earth.eu/gridlook-preview/#icechunk+https://data.grid4earth.eu/trials/jmdelouis-2026-12-22-era5-hk27-week/converted-mosaic/reanalysis-era5-hk27/p2026-12-01/ERA5_HK27_20240901_20240907.icechunk/PT1H>
 
 - Gridlook reads the global mosaic of the trial, which holds HEALPix levels
   3 to 8.
@@ -49,9 +47,8 @@ added (**residual**), and whether the differences are a mere smoothing
 
 ## Notebooks
 
-The notebooks below have no outputs. To read the results without running
-them, open the [copies with outputs](docs/report/notebooks), run on
-2024-09-03 at 00 and 12 UTC.
+The notebooks have no outputs. To read the results without running them, open
+the [report](docs/report).
 
 | Notebook                                                     | What it shows                                                                      | Needs                                                                                      |
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -78,7 +75,7 @@ the Copernicus Climate Data Store: you need a CDS account and a
 ## Running the check on every variable
 
 ```bash
-python -m healpix_hk27.validate --grib-dir grib --out report --hours 0 12 --download
+python -m healpix_hk27.validate --date 2024-09-01 --hours 0 12 --grib-dir grib --out report --download
 ```
 
 The command writes, for each variable, level and hour:
@@ -97,5 +94,5 @@ On a 16-core machine it takes about 15 s per field.
   [Licence to use Copernicus Products](https://cds.climate.copernicus.eu/licences/licence-to-use-copernicus-products).
   The HEALPix fields and the figures in this repository contain modified
   Copernicus Climate Change Service information (2024).
-- The HEALPix ERA5 stores checked here are a **trial**, for 2024-09-03, under
+- The HEALPix ERA5 stores checked here are a **trial**, for 2024-09-01 to 07, under
   `s3://grid4earth/public/trials/`; they are not a versioned production.

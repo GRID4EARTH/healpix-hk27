@@ -112,8 +112,7 @@ save(fig, "coast_era5.png", era5=True)
 DAYS = sorted(p.name for p in RUN.glob("2024-??-??") if (p / "results.json").exists())
 FIELDS = (
     "tas_00h", "pres_msl_00h", "wind_E_500hPa_00h", "wind_B_500hPa_00h", "wind_10m_B_00h",
-    "hus_850hPa_00h", "huss_00h", "pr_00h", "sic_00h", "to_surface_00h", "cl_500hPa_00h",
-    "hydro_weq_snow_box_00h", "rsdt_00h",
+    "hus_850hPa_00h", "pr_00h", "cl_500hPa_00h", "cl_50hPa_00h", "rsdt_00h",
 )  # fmt: skip
 for key in FIELDS:
     shutil.copy(RUN / DAYS[0] / f"{key}.png", FIG / f"{key}.png")

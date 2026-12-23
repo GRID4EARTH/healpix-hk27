@@ -80,7 +80,8 @@ Each variable carries its method in the attribute `resampling:method`.
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `sht`, `sht_spin1` | analysis of the source to `lmax = 639`, then synthesis at the HEALPix cell centres                                           | transfer 1 and residual close to zero at every scale: this checks the conversion itself (ring geometry, truncation, WGS84 latitudes) |
 | `psf`              | a least-squares fit of cell values (healpix-resample `PSFResampler`), bounded to the physical range of the variable (`clip`) | transfer 1 at large scales, **rising above 1** towards the cell size, with coherence close to 1 (see below)                          |
-| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the global mean (`l = 0`) kept                                                                               |
+| `psf_scale`        | the bounded `psf` fit, scaled to the exact global mean | the same as `psf`, with the area-weighted global mean kept |
+| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the area-weighted global mean kept                                                                               |
 
 ### Why the PSF fields have a transfer above 1 at small scales
 
@@ -97,7 +98,7 @@ they are the coefficients of a Gaussian-kernel representation of it.
 In the spectra this shows as:
 
 - **a transfer above 1** that grows with `l`: about 1.3 at `l` 400–500 in
-  the ERA5 trial, the same for every `psf` variable, whatever its spectrum;
+  the ERA5 week, close for every `psf` variable, whatever its spectrum;
 - **a coherence that stays close to 1**: what is added is the source itself,
   sharpened, not noise.
 
@@ -109,8 +110,8 @@ What this means in practice:
 
 ## Limits
 
-- Only the hourly fields (`PT1H`) are checked, at a few hours of the day. The
-  daily means (`P1D`) need all 24 hours of the source.
+- Only the hourly fields (`PT1H`) are checked against ERA5, at a few hours of
+  the day. The report compares the daily means (`P1D`) with them.
 - Pressure-level fields are checked at 850, 500, 200 and 50 hPa; soil fields
   at the first and last layers.
 - Beyond `l ≈ 640` neither grid holds the field: nothing is said about those
