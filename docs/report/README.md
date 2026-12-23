@@ -35,13 +35,13 @@ Section 8 gives the limits of this report. The table of
 
 ## 1. Summary
 
-| Method             | What it is                                                   | Fields checked                                                              | Result                                                                                                                       |
-| ------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `sht`              | spherical harmonic transform, scalar                         | 280 spectra: temperature, pressure, geopotential, `w`, density, ozone column | **Exact.** Residual ≤ 7e-8 of the source power, at every scale.                                                              |
-| `sht_spin1`        | spin-1 transform, vectors                                    | 168 spectra (E and B): wind at 4 levels, 10 m wind, surface stress          | **Exact,** in E and B. Residual ≤ 3e-9.                                                                                      |
-| `psf`              | point-spread-function fit, optionally bounded                | 294 spectra: humidity, cloud cover, soil, sea ice, SST                      | **Same large scales, sharpened small scales.** Median transfer 1.02 at `l` 51–200, 1.33 at `l` 401–500.                      |
-| `psf_scale`        | bounded PSF fit, scaled to the exact global mean             | 280 spectra (84 of empty fields): `cl`, `cli`, `clw`, `qr`, `qs`            | As `psf`; global means kept to 1e-6.                                                                                         |
-| `psf_conservative` | PSF fit that keeps the integral                              | 280 spectra: precipitation, fluxes, radiation, runoff, snow                 | As `psf`; global means kept to 3e-7.                                                                                         |
+| Method             | What it is                                       | Fields checked                                                               | Result                                                                                                  |
+| ------------------ | ------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `sht`              | spherical harmonic transform, scalar             | 280 spectra: temperature, pressure, geopotential, `w`, density, ozone column | **Exact.** Residual ≤ 7e-8 of the source power, at every scale.                                         |
+| `sht_spin1`        | spin-1 transform, vectors                        | 168 spectra (E and B): wind at 4 levels, 10 m wind, surface stress           | **Exact,** in E and B. Residual ≤ 3e-9.                                                                 |
+| `psf`              | point-spread-function fit, optionally bounded    | 294 spectra: humidity, cloud cover, soil, sea ice, SST                       | **Same large scales, sharpened small scales.** Median transfer 1.02 at `l` 51–200, 1.33 at `l` 401–500. |
+| `psf_scale`        | bounded PSF fit, scaled to the exact global mean | 280 spectra (84 of empty fields): `cl`, `cli`, `clw`, `qr`, `qs`             | As `psf`; global means kept to 1e-6.                                                                    |
+| `psf_conservative` | PSF fit that keeps the integral                  | 280 spectra: precipitation, fluxes, radiation, runoff, snow                  | As `psf`; global means kept to 3e-7.                                                                    |
 
 ![Median transfer and coherence by method](figures/transfer_by_method.png)
 
@@ -94,7 +94,7 @@ synthesised at the HEALPix cell centres. Nothing is lost: the residual stays at
 rounding level at every scale, level and time.
 
 | [`tas`, 00 UTC](figures/tas_00h.png) | [`pres_msl`, 00 UTC](figures/pres_msl_00h.png) |
-| ---------------------------- | -------------------------------------- |
+| ------------------------------------ | ---------------------------------------------- |
 | ![tas](figures/tas_00h.png)          | ![pres_msl](figures/pres_msl_00h.png)          |
 
 This also checks the geometry of the product: the rings, the WGS84 latitudes,
@@ -108,7 +108,7 @@ every level. This checks the east/north frame of the vector components on
 HEALPix.
 
 | [wind at 500 hPa, E](figures/wind_E_500hPa_00h.png) | [wind at 500 hPa, B](figures/wind_B_500hPa_00h.png) | [10 m wind, B](figures/wind_10m_B_00h.png) |
-| ------------------------------------------- | ------------------------------------------- | ---------------------------------- |
+| --------------------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
 | ![E](figures/wind_E_500hPa_00h.png)                 | ![B](figures/wind_B_500hPa_00h.png)                 | ![10 m B](figures/wind_10m_B_00h.png)      |
 
 ## 4. `psf`, `psf_scale` and `psf_conservative`: the PSF sharpens the field
@@ -325,16 +325,16 @@ Each daily field (`P1D`) was compared with the mean of its 24 hourly fields, on
   radiation), it is 6e-4 or less.
 - **The bounded fits differ in single cells.** The daily field is one fit of
   the daily mean of ERA5. The bounds (no negative rain, no cloud cover above
-  1) act on fewer cells there than hour by hour.
+  1. act on fewer cells there than hour by hour.
 
-| Variable                                    | Daily − mean of the hours, rms / rms of the field |
-| ------------------------------------------- | ------------------------------------------------: |
-| `hydro_runoff_box`, `hydro_drainage_box`    |                                         11 %, 10 % |
-| `clw`, `cl`                                 |                                        5.9 %, 4.7 % |
-| `prlr`, `pr`                                |                                        3.8 %, 3.2 % |
-| `qr`, `qrvi`, `cllvi`                       |                                  3.1 %, 2.6 %, 2.1 % |
-| `cli`, `clt`, `qs`                          |                                  1.8 %, 1.7 %, 1.1 % |
-| `qsvi`, `clivi`, `sic`                      |                                  0.8 %, 0.5 %, 0.4 % |
+| Variable                                 | Daily − mean of the hours, rms / rms of the field |
+| ---------------------------------------- | ------------------------------------------------: |
+| `hydro_runoff_box`, `hydro_drainage_box` |                                        11 %, 10 % |
+| `clw`, `cl`                              |                                      5.9 %, 4.7 % |
+| `prlr`, `pr`                             |                                      3.8 %, 3.2 % |
+| `qr`, `qrvi`, `cllvi`                    |                               3.1 %, 2.6 %, 2.1 % |
+| `cli`, `clt`, `qs`                       |                               1.8 %, 1.7 %, 1.1 % |
+| `qsvi`, `clivi`, `sic`                   |                               0.8 %, 0.5 %, 0.4 % |
 
 The global means are not affected for `psf_scale` and `psf_conservative`. The
 difference of one cell can be large: up to 0.4 for the cloud cover. For the

@@ -80,8 +80,8 @@ Each variable carries its method in the attribute `resampling:method`.
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `sht`, `sht_spin1` | analysis of the source to `lmax = 639`, then synthesis at the HEALPix cell centres                                           | transfer 1 and residual close to zero at every scale: this checks the conversion itself (ring geometry, truncation, WGS84 latitudes) |
 | `psf`              | a least-squares fit of cell values (healpix-resample `PSFResampler`), bounded to the physical range of the variable (`clip`) | transfer 1 at large scales, **rising above 1** towards the cell size, with coherence close to 1 (see below)                          |
-| `psf_scale`        | the bounded `psf` fit, scaled to the exact global mean | the same as `psf`, with the area-weighted global mean kept |
-| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the area-weighted global mean kept                                                                               |
+| `psf_scale`        | the bounded `psf` fit, scaled to the exact global mean                                                                       | the same as `psf`, with the area-weighted global mean kept                                                                           |
+| `psf_conservative` | the same, keeping the integral of the field                                                                                  | the same as `psf`, with the area-weighted global mean kept                                                                           |
 
 ### Why the PSF fields have a transfer above 1 at small scales
 
