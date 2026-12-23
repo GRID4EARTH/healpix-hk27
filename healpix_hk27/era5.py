@@ -102,8 +102,10 @@ class ERA5Checker:
     ----------
     tiles : the HEALPix product (:class:`~healpix_hk27.store.TileSet`)
     date : the day, ``YYYY-MM-DD``
-    hours : hours of the day to check (their ``PT1H`` index is the hour)
+    hours : hours of the day to check
     grib_dir : where the GRIB files are, or are downloaded to
+    grib_hours : hours held by the GRIB files (default: ``hours``); give all
+        24 to read the files of the conversion itself
     access : ``"cds"`` or ``"mars"`` (see healpix-convert)
     lmax : truncation (639, that of the conversion)
     """
@@ -111,17 +113,21 @@ class ERA5Checker:
     def __init__(
         self,
         tiles,
-        date: str = "2024-09-03",
+        date: str = "2024-09-01",
         hours=(0, 12),
         grib_dir: str | Path = "grib",
         access: str = "cds",
         lmax: int = LMAX,
+        grib_hours=None,
     ):
         self.tiles = tiles
         self.hours = tuple(hours)
         self.lmax = lmax
         self.source = source_class()(
-            date=date, local_dir=Path(grib_dir), access=access, hours_of_day=self.hours
+            date=date,
+            local_dir=Path(grib_dir),
+            access=access,
+            hours_of_day=self.hours if grib_hours is None else grib_hours,
         )
         self._grid = None
         self._healpix = None
@@ -170,6 +176,10 @@ class ERA5Checker:
     def _valid(self, hour: int) -> datetime:
         d = self.source.day
         return datetime(d.year, d.month, d.day, hour, tzinfo=UTC)
+
+    def cells(self, name: str, hour: int, level_index: int | None) -> np.ndarray:
+        """The HEALPix map of the store at ``hour`` of the day."""
+        return self.tiles.field(name, self.tiles.time_index(self._valid(hour)), level_index)
 
     # ── coefficients ─────────────────────────────────────────────────────
     def source_alm(self, name: str, hour: int, level_index: int | None):
@@ -220,7 +230,7 @@ class ERA5Checker:
         import torch
 
         if cells is None:
-            cells = self.tiles.field(name, hour, level_index)
+            cells = self.cells(name, hour, level_index)
         x, frac = zero_fill(cells)
         return _np(self.healpix.map2alm(torch.as_tensor(x), n_iter=N_ITER_HEALPIX)), frac
 
@@ -237,15 +247,15 @@ class ERA5Checker:
             alm = conv._truncate(torch.as_tensor(conv.ecmwf_to_alm(values)), self.lmax)
             src_mean = float(_np(alm)[0].real / np.sqrt(4 * np.pi))
         if cells is None:
-            cells = self.tiles.field(name, hour, level_index)
+            cells = self.cells(name, hour, level_index)
         weights = None if src_mean is not None else np.asarray(self.source._gauss_area())
         return area_mean_rel_diff(values, weights, src_mean, cells)
 
     def healpix_alm_vector(self, u_name: str, v_name: str, hour: int, level_index):
         import torch
 
-        u = self.tiles.field(u_name, hour, level_index)
-        v = self.tiles.field(v_name, hour, level_index)
+        u = self.cells(u_name, hour, level_index)
+        v = self.cells(v_name, hour, level_index)
         e, b = self.healpix.map2alm_spin(
             torch.as_tensor(u), torch.as_tensor(v), n_iter=N_ITER_HEALPIX
         )
@@ -255,7 +265,7 @@ class ERA5Checker:
     def check_scalar(self, name: str, hour: int, level: tuple = (None, None)) -> Check:
         label, index = level
         a_src, f_src = self.source_alm(name, hour, index)
-        cells = self.tiles.field(name, hour, index)
+        cells = self.cells(name, hour, index)
         a_dst, f_dst = self.healpix_alm(name, hour, index, cells=cells)
         *_, mean_rel = self.means(name, hour, index, cells=cells)
         key = f"{name}{'_' + label if label else ''}_{hour:02d}h"

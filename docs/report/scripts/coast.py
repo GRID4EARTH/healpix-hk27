@@ -1,32 +1,26 @@
-"""Coast checks of the masked ERA5 HK27 PSF fields (to_surface, sic) on the hub.
+"""Coast checks of the masked ERA5 HK27 PSF fields (to_surface, sic).
 
-Writes /tmp/hk27qa/coast/{name}.json (statistics by distance to the coast) and
-{name}_region_*.json (cell and source values of a few coastal regions).
+    python coast.py DATE GRIB_DIR OUT.json
+
+Statistics by distance to the coast, at 00 UTC. GRIB_DIR holds the files of the
+conversion (24 hours).
 """
 
 import json
 import sys
 import time
-from pathlib import Path
 
 import healpix_geo
 import numpy as np
-import torch
+import scipy.sparse as sps
 from scipy.spatial import cKDTree
 
 from healpix_hk27.era5 import ERA5Checker
 from healpix_hk27.store import TileSet
 
-OUT = Path("/tmp/hk27qa/coast")
-OUT.mkdir(exist_ok=True)
+DATE, GRIB, OUT = sys.argv[1:4]
 R_KM = 6371.0
 BINS = [-200, -100, -50, -25, 0, 25, 50, 100, 200, 400, 1e9]
-REGIONS = {  # lon_min, lon_max, lat_min, lat_max
-    "aegean": (20.0, 30.0, 34.0, 41.5),
-    "norway": (2.0, 16.0, 57.0, 66.0),
-    "indonesia": (114.0, 128.0, -10.0, 0.0),
-    "gulf_stream": (-82.0, -66.0, 28.0, 42.0),
-}
 t0 = time.time()
 
 
@@ -48,20 +42,23 @@ def signed_distance(points, ocean_pts, land_pts, is_ocean):
 
 
 def by_bin(d, values, fn):
+    """``fn`` of the values in each bin of distance, None where there are none."""
     out = []
     for lo, hi in zip(BINS[:-1], BINS[1:], strict=True):
-        m = (d >= lo) & (d < hi)
-        out.append(
-            {
-                "km": [lo, hi if hi < 1e8 else None],
-                "n": int(m.sum()),
-                "value": fn(values[m]) if m.any() else None,
-            }
-        )
+        m = (d >= lo) & (d < hi) & np.isfinite(values)
+        out.append(fn(values[m]) if m.any() else None)
     return out
 
 
-ck = ERA5Checker(TileSet(), date="2024-09-03", hours=(0, 12), grib_dir="/tmp/hk27qa/grib")
+def percentiles(a):
+    return [float(v) for v in np.percentile(np.abs(a), (50, 90, 99))]
+
+
+def mean(a):
+    return float(np.mean(a))
+
+
+ck = ERA5Checker(TileSet(), date=DATE, hours=(0,), grib_dir=GRIB, grib_hours=range(24))
 src = ck.source
 lon_s, lat_s = (np.asarray(a, float) for a in src.lonlat())
 p_src = xyz(lon_s, lat_s)
@@ -74,7 +71,9 @@ tree_src = cKDTree(p_src)
 nearest_src = tree_src.query(p_cell, workers=-1)[1]
 log("geometry", len(lon_s), "source points", len(cells), "cells")
 
-for name in sys.argv[1:] or ["to_surface", "sic"]:
+edges = [[a, b if b < 1e8 else None] for a, b in zip(BINS[:-1], BINS[1:], strict=True)]
+results = {"date": DATE, "bins_km": edges}
+for name in ("to_surface", "sic"):
     var = src.table[name]
     y = np.asarray(src._source_values(name, ck._valid(0), None), float)
     ocean = np.isfinite(y)
@@ -83,7 +82,7 @@ for name in sys.argv[1:] or ["to_surface", "sic"]:
     d_cell = signed_distance(p_cell, p_src[ocean], p_src[~ocean], cell_ocean)
     log(name, "source ocean fraction", ocean.mean())
 
-    x_store = np.asarray(ck.tiles.field(name, 0), float)
+    x_store = np.asarray(ck.cells(name, 0, None), float)
     x_new, diag = src._psf(y[None].astype(np.float32), var)
     x_new = x_new[0].astype(float)
     same_mask = bool(np.array_equal(np.isfinite(x_new), np.isfinite(x_store)))
@@ -92,26 +91,16 @@ for name in sys.argv[1:] or ["to_surface", "sic"]:
     log(name, "reconverted: same mask", same_mask, "max |diff|", repro)
 
     op = src._plans["psf"]
-    MT = op.MT.coalesce().to(torch.float64)  # cells -> samples
-    ids = np.asarray(op.cell_ids if hasattr(op, "cell_ids") else cells).astype(np.int64)
-    xv = x_store[ids]
-    valid_c = np.isfinite(xv)
-    xc = torch.as_tensor(np.where(valid_c, xv, 0.0))
-    vc = torch.as_tensor(valid_c.astype(float))
-    one = torch.ones_like(vc)
-
-    def apply(a):
-        a = a[None] if a.ndim == 1 else a
-        return (
-            torch.sparse.mm(MT.t(), a.t()).t()[0]
-            if MT.shape[0] == a.shape[1]
-            else torch.sparse.mm(MT, a.t()).t()[0]
-        ).numpy()
-
-    y_hat = apply(xc) / np.maximum(apply(vc), 1e-300) * apply(one)
+    M = op.MT  # cells x source points
+    kernel = sps.csr_matrix(
+        (M.values().double().numpy(), M.col_indices().numpy(), M.crow_indices().numpy()),
+        shape=tuple(M.shape),
+    ).T.tocsr()
+    v = np.isfinite(x_store).astype(float)
+    weight, full = kernel @ v, kernel @ np.ones_like(v)
+    y_hat = (kernel @ np.nan_to_num(x_store)) / np.maximum(weight, 1e-12) * full
     sd = float(np.nanstd(y))
-    fit = y_hat - y
-    rms = lambda a: float(np.sqrt(np.nanmean(a**2)))  # noqa: E731
+    fit = np.where(weight > 0.5 * full, y_hat - y, np.nan)
 
     near = x_store - y[nearest_src]
     lo_loc = np.full(len(cells), np.nan)
@@ -132,53 +121,27 @@ for name in sys.argv[1:] or ["to_surface", "sic"]:
         x_store > hi_loc, x_store - hi_loc, np.where(x_store < lo_loc, lo_loc - x_store, 0.0)
     )
 
-    res = {
-        "name": name,
+    results[name] = {
         "method": var["method"],
-        "clip": var.get("clip"),
-        "units": var.get("units"),
         "source_std": sd,
-        "source_ocean_fraction": float(ocean.mean()),
-        "healpix_valid_fraction": float(np.isfinite(x_store).mean()),
+        "source_ocean_fraction": mean(ocean),
+        "healpix_valid_fraction": mean(np.isfinite(x_store)),
         "reconverted_same_mask": same_mask,
         "reconverted_max_abs_diff": repro,
-        "fit_rms_over_std_open": rms(fit[d_src > 400]) / sd,
-        "coverage_ocean_cells": by_bin(d_cell, np.isfinite(x_store), lambda a: float(a.mean())),
-        "fit_residual_rms_over_std": by_bin(d_src, fit, lambda a: rms(a) / sd),
-        "cell_minus_nearest_rms_over_std": by_bin(d_cell, near, lambda a: rms(a) / sd),
-        "overshoot_fraction": by_bin(d_cell, over.astype(float), lambda a: float(np.mean(a))),
+        "valued_land_cells": by_bin(
+            d_cell, np.where(cell_ocean, np.nan, np.isfinite(x_store)), mean
+        ),
+        "valid_ocean_cells": by_bin(
+            d_cell, np.where(cell_ocean, np.isfinite(x_store), np.nan), mean
+        ),
+        "fit_residual_pct_over_std": by_bin(d_src, fit / sd, percentiles),
+        "cell_minus_nearest_pct_over_std": by_bin(d_cell, near / sd, percentiles),
+        "overshoot_fraction": by_bin(d_cell, over.astype(float), mean),
         "overshoot_p99_over_std": by_bin(
-            d_cell[over], excess[over], lambda a: float(np.percentile(a, 99)) / sd
+            d_cell[over], excess[over] / sd, lambda a: float(np.percentile(a, 99))
         ),
     }
-    (OUT / f"{name}.json").write_text(json.dumps(res, indent=1))
-    log(name, "fit rms/std open", res["fit_rms_over_std_open"])
-
-    for reg, (a, b, c, e) in REGIONS.items():
-        ms = (lon_s % 360 >= a % 360) & (lon_s % 360 <= b % 360) & (lat_s >= c) & (lat_s <= e)
-        mc = (lon_c % 360 >= a % 360) & (lon_c % 360 <= b % 360) & (lat_c >= c) & (lat_c <= e)
-        rnd = lambda v, k: [
-            None if not np.isfinite(t) else round(float(t), k) for t in v
-        ]  # noqa: E731
-        (OUT / f"{name}_region_{reg}.json").write_text(
-            json.dumps(
-                {
-                    "box": [a, b, c, e],
-                    "src": {
-                        "lon": rnd(lon_s[ms], 3),
-                        "lat": rnd(lat_s[ms], 3),
-                        "y": rnd(y[ms], 4),
-                        "fit": rnd(fit[ms], 4),
-                    },
-                    "cell": {
-                        "lon": rnd(lon_c[mc], 3),
-                        "lat": rnd(lat_c[mc], 3),
-                        "x": rnd(x_store[mc], 4),
-                        "near": rnd(near[mc], 4),
-                        "over": [int(t) for t in over[mc]],
-                    },
-                }
-            )
-        )
-    log(name, "regions written")
+    log(name, json.dumps(results[name]))
+with open(OUT, "w") as f:
+    json.dump(results, f, indent=1)
 log("COASTDONE")
