@@ -36,7 +36,7 @@ def plot_spectra(sp: Spectra, title: str = "", fig=None):
     bx.semilogx(ell, sp.coherence[1:], color=COLORS["src"], lw=1.2, label="coherence")
     bx.semilogx(ell, sp.residual_ratio[1:], color=COLORS["res"], lw=1.0, label="residual / source")
     bx.axhline(1, color="#999999", lw=0.6)
-    bx.set_ylim(-0.05, 1.25)
+    bx.set_ylim(-0.05, 1.6)
     bx.set_xlabel(r"$\ell$")
     bx.legend(fontsize=8, frameon=False, loc="lower left")
     bx.grid(True, which="major", color="#e5e5e5", lw=0.6)

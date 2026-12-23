@@ -1,6 +1,6 @@
 """Read full HEALPix maps from the tiled HK27 stores.
 
-The ERA5 HK27 trial is written as 768 Zarr stores, one per HEALPix level-3
+The ERA5 HK27 trial week is written as 768 Zarr stores, one per HEALPix level-3
 cell (``..._L3_C{0..767}.zarr``). Each holds the 1,024 level-8 cells of its
 parent, in nested order, under ``{tau}/{level}/{variable}``, with the
 ``cell_ids`` of those cells. :class:`TileSet` puts the tiles together into
@@ -11,18 +11,19 @@ from __future__ import annotations
 
 import os
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 
 import numpy as np
 
 #: endpoint of the grid4earth bucket
 ENDPOINT = "https://s3.gra.io.cloud.ovh.net"
 
-#: the ERA5 HK27 trial of 2024-09-03 (public, not a versioned production)
+#: the ERA5 HK27 trial week, 2024-09-01 to 07 (public, not a versioned production)
 ERA5_HK27_TRIAL = (
-    "grid4earth/public/trials/jmdelouis-2026-12-14-era5-hk27/"
+    "grid4earth/public/trials/jmdelouis-2026-12-22-era5-hk27-week/"
     "converted/reanalysis-era5-hk27/p2026-12-01"
 )
-ERA5_HK27_STEM = "ERA5_HK27_20240903_20240903_L3_C{}.zarr"
+ERA5_HK27_STEM = "ERA5_HK27_20240901_20240907_L3_C{}.zarr"
 
 
 def default_storage_options() -> dict:
@@ -67,6 +68,7 @@ class TileSet:
         self.n_cells = 12 * 4**level
         self.threads = threads
         self._groups: dict[int, object] = {}
+        self._times: dict[str, np.ndarray] = {}
 
     def group(self, tile: int):
         """The root group of one tile store."""
@@ -91,6 +93,23 @@ class TileSet:
 
     def coordinate(self, tau: str, name: str) -> np.ndarray:
         return np.asarray(self.array(tau, name)[:])
+
+    def time_index(self, valid: datetime, tau: str = "PT1H") -> int:
+        """Index of a UTC time on the ``time`` axis of one time scale.
+
+        The start of the day for the daily means (``P1D``).
+        """
+        if tau not in self._times:
+            units = self.array(tau, "time").attrs["units"]
+            if not units.startswith("seconds since 1970-01-01"):
+                raise ValueError(f"time units not supported: {units!r}")
+            self._times[tau] = self.coordinate(tau, "time").astype(np.int64)
+        if valid.tzinfo is None:
+            valid = valid.replace(tzinfo=UTC)
+        hit = np.flatnonzero(self._times[tau] == int(valid.timestamp()))
+        if hit.size != 1:
+            raise KeyError(f"{valid:%Y-%m-%dT%H:%MZ} is not in the store ({tau})")
+        return int(hit[0])
 
     def field(
         self, name: str, t_index: int, lev_index: int | None = None, tau: str = "PT1H"

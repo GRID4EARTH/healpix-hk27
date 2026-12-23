@@ -3,7 +3,7 @@
 ::
 
     python -m healpix_hk27.validate --grib-dir /tmp/grib --out report/ \\
-        [--hours 0 12] [--variables tas,hus,...] [--download]
+        [--date 2024-09-01] [--hours 0 12] [--variables tas,hus,...] [--download]
 
 For each check it writes ``KEY.npz`` (the four spectra), ``KEY.png`` (the
 figure) and one line in ``results.json``. A run that stops can be started
@@ -55,8 +55,13 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--grib-dir", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--date", default="2024-09-03")
+    ap.add_argument("--date", default="2024-09-01")
     ap.add_argument("--hours", type=int, nargs="+", default=[0, 12])
+    ap.add_argument(
+        "--full-day-grib",
+        action="store_true",
+        help="the GRIB files hold the 24 hours, as those of the conversion",
+    )
     ap.add_argument("--variables", default=None, help="comma-separated, default all")
     ap.add_argument("--download", action="store_true", help="fetch missing GRIB from CDS")
     args = ap.parse_args(argv)
@@ -65,7 +70,13 @@ def main(argv=None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     res_path = out / "results.json"
     results = json.loads(res_path.read_text()) if res_path.exists() else {}
-    checker = ERA5Checker(TileSet(), date=args.date, hours=args.hours, grib_dir=args.grib_dir)
+    checker = ERA5Checker(
+        TileSet(),
+        date=args.date,
+        hours=args.hours,
+        grib_dir=args.grib_dir,
+        grib_hours=range(24) if args.full_day_grib else None,
+    )
     if args.download:
         checker.download()
     variables = None if args.variables is None else args.variables.split(",")

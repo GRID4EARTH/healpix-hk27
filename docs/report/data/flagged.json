@@ -1,0 +1,724 @@
+{
+  "2024-09-01": {
+    "cl_1000hPa": {
+      "converged_float64": true,
+      "rms_diff": 6.072441e-8,
+      "max_abs_diff": 2.7459e-5,
+      "max_field": 0.9735446
+    },
+    "cl_150hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.177506e-7,
+      "max_abs_diff": 5.958513e-5,
+      "max_field": 1.0
+    },
+    "cl_200hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.269944e-7,
+      "max_abs_diff": 4.219308e-5,
+      "max_field": 1.0
+    },
+    "cl_300hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.268255e-7,
+      "max_abs_diff": 5.689971e-5,
+      "max_field": 0.9955747
+    },
+    "cl_400hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.620905e-7,
+      "max_abs_diff": 7.331246e-5,
+      "max_field": 0.9940222
+    },
+    "cl_500hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.40471e-7,
+      "max_abs_diff": 7.425412e-5,
+      "max_field": 0.994775
+    },
+    "cl_600hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.146062e-7,
+      "max_abs_diff": 5.819427e-5,
+      "max_field": 0.9934859
+    },
+    "cl_700hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.24366e-7,
+      "max_abs_diff": 8.23045e-5,
+      "max_field": 0.9921864
+    },
+    "cl_750hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.635011e-7,
+      "max_abs_diff": 7.642301e-5,
+      "max_field": 0.9925609
+    },
+    "cl_800hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.968947e-7,
+      "max_abs_diff": 9.464915e-5,
+      "max_field": 0.993261
+    },
+    "cl_850hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.427672e-7,
+      "max_abs_diff": 0.0001059979,
+      "max_field": 0.9945151
+    },
+    "cl_875hPa": {
+      "converged_float64": true,
+      "rms_diff": 3.231082e-7,
+      "max_abs_diff": 8.824141e-5,
+      "max_field": 0.994504
+    },
+    "cl_900hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.390039e-7,
+      "max_abs_diff": 8.751273e-5,
+      "max_field": 0.9935598
+    },
+    "cl_925hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.307088e-7,
+      "max_abs_diff": 0.0001029627,
+      "max_field": 0.9923484
+    },
+    "cl_950hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.544155e-7,
+      "max_abs_diff": 6.680314e-5,
+      "max_field": 0.987993
+    },
+    "cl_975hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.818061e-7,
+      "max_abs_diff": 8.961291e-5,
+      "max_field": 0.9842869
+    },
+    "clt": {
+      "converged_float64": false,
+      "rms_diff": 9.242908e-5,
+      "max_abs_diff": 0.1017875,
+      "max_field": 1.0
+    }
+  },
+  "2024-09-02": {
+    "cl_1000hPa": {
+      "converged_float64": true,
+      "rms_diff": 8.85582e-8,
+      "max_abs_diff": 5.805539e-5,
+      "max_field": 0.9745305
+    },
+    "cl_250hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.742138e-7,
+      "max_abs_diff": 7.26751e-5,
+      "max_field": 0.9969359
+    },
+    "cl_300hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.712794e-7,
+      "max_abs_diff": 8.328101e-5,
+      "max_field": 0.9955575
+    },
+    "cl_400hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.397731e-7,
+      "max_abs_diff": 6.425373e-5,
+      "max_field": 0.9937115
+    },
+    "cl_500hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.543419e-7,
+      "max_abs_diff": 6.568575e-5,
+      "max_field": 0.9946432
+    },
+    "cl_600hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.944959e-7,
+      "max_abs_diff": 9.46106e-5,
+      "max_field": 0.9934979
+    },
+    "cl_700hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.566481e-7,
+      "max_abs_diff": 0.0001129417,
+      "max_field": 0.9922139
+    },
+    "cl_750hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.724549e-7,
+      "max_abs_diff": 8.064896e-5,
+      "max_field": 0.9922333
+    },
+    "cl_800hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.991441e-7,
+      "max_abs_diff": 0.0001019891,
+      "max_field": 0.9932412
+    },
+    "cl_850hPa": {
+      "converged_float64": true,
+      "rms_diff": 3.202322e-7,
+      "max_abs_diff": 9.477872e-5,
+      "max_field": 0.9944756
+    },
+    "cl_875hPa": {
+      "converged_float64": true,
+      "rms_diff": 3.297484e-7,
+      "max_abs_diff": 0.0001126538,
+      "max_field": 0.9941372
+    },
+    "cl_900hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.178922e-7,
+      "max_abs_diff": 6.717145e-5,
+      "max_field": 0.9932161
+    },
+    "cl_925hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.512184e-7,
+      "max_abs_diff": 9.288266e-5,
+      "max_field": 0.9915952
+    },
+    "cl_950hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.534814e-7,
+      "max_abs_diff": 9.176352e-5,
+      "max_field": 0.9879547
+    },
+    "cl_975hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.822591e-5,
+      "max_abs_diff": 0.03987911,
+      "max_field": 0.984338
+    },
+    "cli_20hPa": {
+      "converged_float64": false,
+      "rms_diff": 5.172502e-16,
+      "max_abs_diff": 3.937865e-13,
+      "max_field": 1.721233e-8
+    },
+    "clt": {
+      "converged_float64": true,
+      "rms_diff": 2.468405e-7,
+      "max_abs_diff": 7.000308e-5,
+      "max_field": 1.0
+    }
+  },
+  "2024-09-03": {
+    "cl_1000hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.067916e-7,
+      "max_abs_diff": 5.015384e-5,
+      "max_field": 0.9762521
+    },
+    "cl_250hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.480765e-7,
+      "max_abs_diff": 4.704575e-5,
+      "max_field": 0.9970655
+    },
+    "cl_300hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.510361e-7,
+      "max_abs_diff": 4.854825e-5,
+      "max_field": 0.9955372
+    },
+    "cl_400hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.637266e-7,
+      "max_abs_diff": 4.754031e-5,
+      "max_field": 0.9938321
+    },
+    "cl_500hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.701007e-7,
+      "max_abs_diff": 6.859217e-5,
+      "max_field": 0.9946268
+    },
+    "cl_600hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.359953e-7,
+      "max_abs_diff": 6.746712e-5,
+      "max_field": 0.993128
+    },
+    "cl_700hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.613044e-7,
+      "max_abs_diff": 9.332439e-5,
+      "max_field": 0.9912931
+    },
+    "cl_750hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.310786e-7,
+      "max_abs_diff": 7.8737e-5,
+      "max_field": 0.991638
+    },
+    "cl_800hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.093751e-7,
+      "max_abs_diff": 6.345324e-5,
+      "max_field": 0.9925645
+    },
+    "cl_850hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.999984e-7,
+      "max_abs_diff": 7.240612e-5,
+      "max_field": 0.994351
+    },
+    "cl_875hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.058307e-7,
+      "max_abs_diff": 8.084372e-5,
+      "max_field": 0.9940194
+    },
+    "cl_900hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.920797e-7,
+      "max_abs_diff": 8.888491e-5,
+      "max_field": 0.993335
+    },
+    "cl_925hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.517455e-7,
+      "max_abs_diff": 6.748021e-5,
+      "max_field": 0.9922289
+    },
+    "cl_950hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.804992e-7,
+      "max_abs_diff": 8.81796e-5,
+      "max_field": 0.9881517
+    },
+    "cl_975hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.619835e-7,
+      "max_abs_diff": 8.316131e-5,
+      "max_field": 0.9852893
+    },
+    "cli_20hPa": {
+      "converged_float64": false,
+      "rms_diff": 4.66188e-18,
+      "max_abs_diff": 5.29671e-15,
+      "max_field": 1.713541e-8
+    },
+    "clt": {
+      "converged_float64": true,
+      "rms_diff": 2.427908e-7,
+      "max_abs_diff": 7.963141e-5,
+      "max_field": 1.0
+    }
+  },
+  "2024-09-04": {
+    "cl_1000hPa": {
+      "converged_float64": true,
+      "rms_diff": 9.204594e-8,
+      "max_abs_diff": 4.030396e-5,
+      "max_field": 0.9770048
+    },
+    "cl_200hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.452505e-7,
+      "max_abs_diff": 6.885296e-5,
+      "max_field": 1.0
+    },
+    "cl_300hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.488948e-7,
+      "max_abs_diff": 5.54773e-5,
+      "max_field": 0.9957913
+    },
+    "cl_400hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.426973e-7,
+      "max_abs_diff": 7.416471e-5,
+      "max_field": 0.9936809
+    },
+    "cl_500hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.294202e-7,
+      "max_abs_diff": 4.86176e-5,
+      "max_field": 0.9943324
+    },
+    "cl_600hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.127825e-7,
+      "max_abs_diff": 6.792955e-5,
+      "max_field": 0.9927979
+    },
+    "cl_700hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.423536e-7,
+      "max_abs_diff": 7.696691e-5,
+      "max_field": 0.9914339
+    },
+    "cl_750hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.782213e-7,
+      "max_abs_diff": 7.939465e-5,
+      "max_field": 0.9915826
+    },
+    "cl_800hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.071542e-7,
+      "max_abs_diff": 7.979297e-5,
+      "max_field": 0.9922926
+    },
+    "cl_850hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.903551e-7,
+      "max_abs_diff": 8.972066e-5,
+      "max_field": 0.9944138
+    },
+    "cl_875hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.294277e-7,
+      "max_abs_diff": 0.0001103904,
+      "max_field": 0.9941116
+    },
+    "cl_900hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.02141e-7,
+      "max_abs_diff": 7.986987e-5,
+      "max_field": 0.9934385
+    },
+    "cl_925hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.642638e-7,
+      "max_abs_diff": 7.636029e-5,
+      "max_field": 0.9917093
+    },
+    "cl_950hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.09227e-7,
+      "max_abs_diff": 5.802351e-5,
+      "max_field": 0.9884506
+    },
+    "cl_975hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.33224e-7,
+      "max_abs_diff": 5.462257e-5,
+      "max_field": 0.9852557
+    },
+    "clt": {
+      "converged_float64": false,
+      "rms_diff": 2.480418e-7,
+      "max_abs_diff": 6.798528e-5,
+      "max_field": 1.0
+    }
+  },
+  "2024-09-05": {
+    "cl_1000hPa": {
+      "converged_float64": true,
+      "rms_diff": 9.621491e-8,
+      "max_abs_diff": 5.402519e-5,
+      "max_field": 0.976764
+    },
+    "cl_200hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.037298e-7,
+      "max_abs_diff": 5.18972e-5,
+      "max_field": 1.0
+    },
+    "cl_250hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.310582e-7,
+      "max_abs_diff": 5.108562e-5,
+      "max_field": 0.9968705
+    },
+    "cl_300hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.159915e-7,
+      "max_abs_diff": 5.118326e-5,
+      "max_field": 0.9954442
+    },
+    "cl_400hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.522453e-7,
+      "max_abs_diff": 5.807047e-5,
+      "max_field": 0.9939761
+    },
+    "cl_500hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.883655e-7,
+      "max_abs_diff": 6.757714e-5,
+      "max_field": 0.9945995
+    },
+    "cl_600hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.945026e-7,
+      "max_abs_diff": 6.045485e-5,
+      "max_field": 0.9929533
+    },
+    "cl_700hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.258251e-7,
+      "max_abs_diff": 7.863366e-5,
+      "max_field": 0.9914331
+    },
+    "cl_750hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.854789e-7,
+      "max_abs_diff": 7.681774e-5,
+      "max_field": 0.9916981
+    },
+    "cl_800hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.764165e-7,
+      "max_abs_diff": 7.657162e-5,
+      "max_field": 0.993165
+    },
+    "cl_850hPa": {
+      "converged_float64": true,
+      "rms_diff": 3.630649e-7,
+      "max_abs_diff": 8.2001e-5,
+      "max_field": 0.9945717
+    },
+    "cl_875hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.580028e-7,
+      "max_abs_diff": 8.811915e-5,
+      "max_field": 0.9940515
+    },
+    "cl_900hPa": {
+      "converged_float64": true,
+      "rms_diff": 3.319421e-7,
+      "max_abs_diff": 9.625149e-5,
+      "max_field": 0.9935978
+    },
+    "cl_925hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.768554e-7,
+      "max_abs_diff": 5.746935e-5,
+      "max_field": 0.9927138
+    },
+    "cl_950hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.86433e-7,
+      "max_abs_diff": 6.920346e-5,
+      "max_field": 0.9894539
+    },
+    "cl_975hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.910327e-7,
+      "max_abs_diff": 6.523699e-5,
+      "max_field": 0.9847381
+    },
+    "clt": {
+      "converged_float64": false,
+      "rms_diff": 2.917922e-7,
+      "max_abs_diff": 6.931019e-5,
+      "max_field": 1.0
+    }
+  },
+  "2024-09-06": {
+    "cl_1000hPa": {
+      "converged_float64": true,
+      "rms_diff": 9.552755e-8,
+      "max_abs_diff": 3.960329e-5,
+      "max_field": 0.9737872
+    },
+    "cl_200hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.257316e-7,
+      "max_abs_diff": 4.345601e-5,
+      "max_field": 1.0
+    },
+    "cl_250hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.476221e-7,
+      "max_abs_diff": 5.052003e-5,
+      "max_field": 0.997164
+    },
+    "cl_300hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.682051e-7,
+      "max_abs_diff": 6.531262e-5,
+      "max_field": 0.9956312
+    },
+    "cl_400hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.573258e-7,
+      "max_abs_diff": 4.634969e-5,
+      "max_field": 0.9940602
+    },
+    "cl_500hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.151415e-7,
+      "max_abs_diff": 7.596802e-5,
+      "max_field": 0.9947419
+    },
+    "cl_600hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.981214e-7,
+      "max_abs_diff": 7.085915e-5,
+      "max_field": 0.9927288
+    },
+    "cl_700hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.105465e-7,
+      "max_abs_diff": 5.321324e-5,
+      "max_field": 0.9913073
+    },
+    "cl_750hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.689424e-7,
+      "max_abs_diff": 8.111796e-5,
+      "max_field": 0.991459
+    },
+    "cl_800hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.591303e-7,
+      "max_abs_diff": 7.322404e-5,
+      "max_field": 0.9929729
+    },
+    "cl_850hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.825825e-7,
+      "max_abs_diff": 8.885348e-5,
+      "max_field": 0.9943631
+    },
+    "cl_875hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.039778e-7,
+      "max_abs_diff": 9.360029e-5,
+      "max_field": 0.9942287
+    },
+    "cl_900hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.95548e-7,
+      "max_abs_diff": 7.942248e-5,
+      "max_field": 0.9935844
+    },
+    "cl_925hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.832568e-7,
+      "max_abs_diff": 8.940074e-5,
+      "max_field": 0.9923912
+    },
+    "cl_950hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.159873e-7,
+      "max_abs_diff": 7.073407e-5,
+      "max_field": 0.9890666
+    },
+    "cl_975hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.549227e-7,
+      "max_abs_diff": 5.219291e-5,
+      "max_field": 0.9827437
+    },
+    "clt": {
+      "converged_float64": false,
+      "rms_diff": 1.926386e-7,
+      "max_abs_diff": 5.259447e-5,
+      "max_field": 1.0
+    }
+  },
+  "2024-09-07": {
+    "cl_1000hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.309418e-7,
+      "max_abs_diff": 9.083633e-5,
+      "max_field": 0.9771779
+    },
+    "cl_200hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.314502e-7,
+      "max_abs_diff": 5.303442e-5,
+      "max_field": 1.0
+    },
+    "cl_250hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.435897e-7,
+      "max_abs_diff": 6.428453e-5,
+      "max_field": 0.9973119
+    },
+    "cl_300hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.436526e-7,
+      "max_abs_diff": 5.838998e-5,
+      "max_field": 0.9957261
+    },
+    "cl_400hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.743817e-7,
+      "max_abs_diff": 7.691598e-5,
+      "max_field": 0.9943727
+    },
+    "cl_500hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.283589e-7,
+      "max_abs_diff": 4.108207e-5,
+      "max_field": 0.9950722
+    },
+    "cl_600hPa": {
+      "converged_float64": true,
+      "rms_diff": 1.933537e-7,
+      "max_abs_diff": 6.432948e-5,
+      "max_field": 0.9935391
+    },
+    "cl_700hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.519845e-7,
+      "max_abs_diff": 0.000106542,
+      "max_field": 0.9919807
+    },
+    "cl_750hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.574859e-7,
+      "max_abs_diff": 7.398856e-5,
+      "max_field": 0.9919882
+    },
+    "cl_800hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.096736e-7,
+      "max_abs_diff": 9.967524e-5,
+      "max_field": 0.9928903
+    },
+    "cl_850hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.338935e-7,
+      "max_abs_diff": 9.45044e-5,
+      "max_field": 0.9942794
+    },
+    "cl_875hPa": {
+      "converged_float64": false,
+      "rms_diff": 3.27934e-7,
+      "max_abs_diff": 9.459335e-5,
+      "max_field": 0.994151
+    },
+    "cl_900hPa": {
+      "converged_float64": true,
+      "rms_diff": 3.290528e-7,
+      "max_abs_diff": 8.661207e-5,
+      "max_field": 0.9931992
+    },
+    "cl_925hPa": {
+      "converged_float64": false,
+      "rms_diff": 2.893837e-7,
+      "max_abs_diff": 8.434737e-5,
+      "max_field": 0.9922173
+    },
+    "cl_950hPa": {
+      "converged_float64": true,
+      "rms_diff": 2.826e-7,
+      "max_abs_diff": 0.0001015068,
+      "max_field": 0.9884304
+    },
+    "cl_975hPa": {
+      "converged_float64": false,
+      "rms_diff": 1.955953e-7,
+      "max_abs_diff": 7.081578e-5,
+      "max_field": 0.9836795
+    },
+    "clt": {
+      "converged_float64": true,
+      "rms_diff": 2.493929e-7,
+      "max_abs_diff": 7.107804e-5,
+      "max_field": 1.0
+    }
+  }
+}
