@@ -65,7 +65,7 @@ The medians leave out the masked and the empty fields, and `rsdt`
     (section 7.2);
   - some fits of the clouds and hydrometeors carry
     `resampling:converged = false`. Solving them again in double precision
-    changes the values by 1e-4 or less, except in a few cells (section 7.3).
+    changes the values by about 1e-4 or less, except in a few cells (section 7.3).
 
 ## How to read the figures
 
@@ -303,8 +303,8 @@ WGS84 latitudes is not this mean, and is not used here.
 | `psf`              |                                                 1e-2 |
 
 - **Hydrometeors** (`psf_scale`): `cl`, `cli`, `clw`, `qr` and `qs` were
-  checked at the 25 pressure levels, 1000 fields. The 722 fields that are not
-  empty keep their mean to 1e-6 (median 7e-8). The 278 fields that are zero in
+  checked at the 25 pressure levels, 1750 fields. The 1240 fields that are not
+  empty keep their mean to 1e-6 (median below 1e-7). The 510 fields that are zero in
   ERA5 are zero on HEALPix. ([`data/hydrometeor_means.json`](data/hydrometeor_means.json))
 - **`psf`, not conservative:** the fields found mostly at high latitudes
   change by +0.5 to +1 %: snow fraction +1.0 %, soil water and sea ice
