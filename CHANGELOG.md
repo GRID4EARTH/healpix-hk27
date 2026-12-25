@@ -14,5 +14,5 @@
 - `python -m healpix_hk27.validate`: the check of every variable, as a report (figures, spectra, `results.json`).
 - Method page and four validation notebooks: method, scalar fields, vector fields, all variables (#1).
 - `ERA5Checker.means` and `Check.mean_rel_diff`: the change of the area-weighted global mean, in `results.json` as `mean_rel_diff`; the `l = 0` coefficient is not the mean of WGS84 cells (#7).
-- Validation report in `docs/report` on the ERA5 HK27 week 2024-09-01 to 07 (it replaces the report on the one-day trial): spectra of every variable, coasts, a masked-vector test, global means, daily fields, fits flagged as not converged (#13).
+- Validation report in `docs/report` on the ERA5 HK27 week 2024-09-01 to 07: spectra of every variable, coasts, a masked-vector test, global means, daily fields, fits flagged as not converged (#13).
 - `TileSet` and `ERA5Checker` read the week by default. `TileSet.time_index` finds a time on the store's axis; `ERA5Checker(grib_hours=...)` and `validate --full-day-grib` read the 24-hour GRIB files of the conversion (#13).

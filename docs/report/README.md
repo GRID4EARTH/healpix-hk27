@@ -316,22 +316,31 @@ WGS84 latitudes is not this mean, and is not used here.
 
 ### 7.2 Daily means against hourly fields
 
-Each daily field (`P1D`) was compared with the mean of its 24 hourly fields, on
-12 tiles, for the 50 variables that have both, over the seven days
-([`data/daily.json`](data/daily.json)). The masks are the same everywhere.
+Each daily field (`P1D`) covers the day from 00 to 24 UTC. It was compared with
+the mean of its 24 hourly fields, on 12 tiles, for the 50 variables that have
+both ([`data/daily.json`](data/daily.json)). The masks are the same everywhere.
+
+- **34 variables are values at the hour:** their day has the stamps 00 to 23.
+  All seven days are compared.
+- **16 variables are means over the hour that ends at the stamp** (rain,
+  evaporation, heat and radiation fluxes, surface stress, runoff): their day has
+  the stamps 01 to 24. The hour 24 of the last day is not in the hourly fields
+  of this week, so six days are compared.
+
+The result:
 
 - **The fits without active bounds agree:** for 28 variables, the difference
   is 3e-6 of the field or less (rms). For 7 more (humidity, soil water,
   radiation), it is 6e-4 or less.
 - **The bounded fits differ in single cells.** The daily field is one fit of
-  the daily mean of ERA5. The bounds (no negative rain, no cloud cover above
-  1. act on fewer cells there than hour by hour.
+  the daily mean of ERA5. The bounds (no negative rain, cloud cover of at
+  most 1) act on fewer cells there than hour by hour.
 
 | Variable                                 | Daily − mean of the hours, rms / rms of the field |
 | ---------------------------------------- | ------------------------------------------------: |
-| `hydro_runoff_box`, `hydro_drainage_box` |                                        11 %, 10 % |
+| `hydro_runoff_box`, `hydro_drainage_box` |                                        13 %, 10 % |
 | `clw`, `cl`                              |                                      5.9 %, 4.7 % |
-| `prlr`, `pr`                             |                                      3.8 %, 3.2 % |
+| `prlr`, `pr`                             |                                      3.2 %, 2.6 % |
 | `qr`, `qrvi`, `cllvi`                    |                               3.1 %, 2.6 %, 2.1 % |
 | `cli`, `clt`, `qs`                       |                               1.8 %, 1.7 %, 1.1 % |
 | `qsvi`, `clivi`, `sic`                   |                               0.8 %, 0.5 %, 0.4 % |
@@ -395,8 +404,9 @@ these fields can be used.
 
 ## How it was made
 
-- **Data:** healpix-pipeline `d403adc`, healpix-convert `de0834b`,
-  healpix-resample `723ccec`, healpix-analyse `8d41dd0`; run announcement:
+- **Data:** healpix-pipeline `d403adc`, healpix-convert `de0834b` (`1d3d991`
+  for the daily means of the 16 variables of section 7.2), healpix-resample
+  `723ccec`, healpix-analyse `8d41dd0`; run announcement:
   [project-guidelines#95](https://github.com/GRID4EARTH/project-guidelines/issues/95).
 - **Spectra:** `python -m healpix_hk27.validate --date DATE --hours 0 12`, on
   the GRID4EARTH JupyterHub, with the same code versions.
