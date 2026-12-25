@@ -7,8 +7,8 @@
 ``means``: global means of the hydrometeors, store against ERA5, at the 25
 pressure levels, 00 and 12 UTC. ``daily``: each daily mean against the mean of
 the 24 hourly maps of its day, on 12 tiles; the hourly means (rain, fluxes) have
-the stamps 01 to 24, so the last day is left out for them. ``flagged``: the hourly fits of the day that the
-run flagged as not converged (its diagnostics, ``{date: {"PT1H/var[level]": {}}}``), solved again in double precision with up to 40 passes
+the stamps 01 to 24, so the last day is left out for them. ``flagged``: the
+hourly fits of the day that the run flagged as not converged (its diagnostics, ``{date: {"PT1H/var[level]": {}}}``), solved again in double precision with up to 40 passes
 of the bounds, at 00 and 12 UTC. GRIB_DIR holds the files of the conversion.
 """
 
