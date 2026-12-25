@@ -6,7 +6,8 @@
 
 ``means``: global means of the hydrometeors, store against ERA5, at the 25
 pressure levels, 00 and 12 UTC. ``daily``: each daily mean against the mean of
-its 24 hourly maps, on 12 tiles. ``flagged``: the hourly fits of the day that the
+the 24 hourly maps of its day, on 12 tiles; the hourly means (rain, fluxes) have
+the stamps 01 to 24, so the last day is left out for them. ``flagged``: the hourly fits of the day that the
 run flagged as not converged (its diagnostics, ``{date: {"PT1H/var[level]": {}}}``), solved again in double precision with up to 40 passes
 of the bounds, at 00 and 12 UTC. GRIB_DIR holds the files of the conversion.
 """
@@ -53,11 +54,15 @@ def daily(part, n_parts):
     tiles, out = TileSet(), {}
     names = sorted(set(tiles.variables("PT1H")) & set(tiles.variables("P1D")))
     for name in names[int(part) :: int(n_parts)]:
+        # a mean over the hour that ends at the stamp: the day has the stamps 01 to 24
+        shift = int(tiles.variables("PT1H")[name]["cell_methods"] != "time: point")
         s2 = d2 = n = 0.0
         worst = 0.0
         for tile in TILES:
             h = np.asarray(tiles.array("PT1H", name, tile)[:], float)
             d = np.asarray(tiles.array("P1D", name, tile)[:], float)
+            d = d[: d.shape[0] - shift]
+            h = h[shift : shift + 24 * d.shape[0]]
             m = h.reshape(d.shape[0], 24, *h.shape[1:]).mean(1)
             assert np.array_equal(np.isfinite(m), np.isfinite(d)), (name, tile)
             e = np.nan_to_num(d - m)
@@ -65,6 +70,8 @@ def daily(part, n_parts):
             worst = max(worst, float(np.abs(e).max()))
         out[name] = {
             "method": tiles.variables("PT1H")[name]["resampling:method"],
+            "hours": "01-24" if shift else "00-23",
+            "days": d.shape[0],
             "rms_diff_over_rms": float(np.sqrt(d2 / s2)) if s2 else None,
             "max_abs_diff": worst,
         }
