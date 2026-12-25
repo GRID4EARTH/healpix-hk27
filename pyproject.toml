@@ -25,7 +25,7 @@ store = ["s3fs", "zarr>=3"]
 # the ERA5 source, read with the code of the conversion (healpix-convert, commit of the trial)
 era5 = [
   "healpix-hk27[sht,store]",
-  "healpix-convert @ git+https://github.com/GRID4EARTH/healpix-convert@de0834b680d12a54f68d9d4fa4478da14e9e743a",
+  "healpix-convert @ git+https://github.com/GRID4EARTH/healpix-convert@1d3d991cdc40a0505ae85c265073a1ab4314e2d5",
   "eccodes",
   "cdsapi",
 ]
