@@ -29,6 +29,13 @@ era5 = [
   "eccodes",
   "cdsapi",
 ]
+# the CAMS source, likewise (commit of the CAMS trial)
+cams = [
+  "healpix-hk27[sht,store]",
+  "healpix-convert @ git+https://github.com/GRID4EARTH/healpix-convert@56e4153744f7be4c68accee0f1b182ebb9f50b63",
+  "eccodes",
+  "cdsapi",
+]
 test = ["pytest"]
 
 [project.urls]

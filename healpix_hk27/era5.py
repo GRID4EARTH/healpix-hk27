@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-from healpix_hk27.spectra import Spectra, area_mean_rel_diff, compare
+from healpix_hk27.spectra import DEFAULT_BANDS, Spectra, area_mean_rel_diff, compare
 
 LMAX = 639
 LEVEL = 8
@@ -110,6 +110,11 @@ class ERA5Checker:
     lmax : truncation (639, that of the conversion)
     """
 
+    #: time scale of the fields checked
+    tau = "PT1H"
+    #: multipole bands of the summary
+    bands = DEFAULT_BANDS
+
     def __init__(
         self,
         tiles,
@@ -179,7 +184,8 @@ class ERA5Checker:
 
     def cells(self, name: str, hour: int, level_index: int | None) -> np.ndarray:
         """The HEALPix map of the store at ``hour`` of the day."""
-        return self.tiles.field(name, self.tiles.time_index(self._valid(hour)), level_index)
+        t = self.tiles.time_index(self._valid(hour), self.tau)
+        return self.tiles.field(name, t, level_index, self.tau)
 
     # ── coefficients ─────────────────────────────────────────────────────
     def source_alm(self, name: str, hour: int, level_index: int | None):
@@ -292,7 +298,7 @@ class ERA5Checker:
 
     def plan(self, variables=None, **levels):
         """``[("scalar"|"vector", name or pair, hour, level)]`` of every check,
-        for the variables written hourly (``PT1H``)."""
+        for the variables written at the time scale ``tau``."""
         from healpix_convert.settings import era5_hk27 as hk
 
         names = self.source.names if variables is None else list(variables)
@@ -301,7 +307,7 @@ class ERA5Checker:
         out = []
         for name in names:
             var = self.variable(name)
-            if "PT1H" not in self.source._taus(var) or name in v_of:
+            if self.tau not in self.source._taus(var) or name in v_of:
                 continue
             for level in self.levels(name, **levels):
                 for hour in self.hours:
