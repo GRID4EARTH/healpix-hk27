@@ -16,3 +16,4 @@
 - `ERA5Checker.means` and `Check.mean_rel_diff`: the change of the area-weighted global mean, in `results.json` as `mean_rel_diff`; the `l = 0` coefficient is not the mean of WGS84 cells (#7).
 - Validation report in `docs/report` on the ERA5 HK27 week 2024-09-01 to 07: spectra of every variable, coasts, a masked-vector test, global means, daily fields, fits flagged as not converged (#13).
 - `TileSet` and `ERA5Checker` read the week by default. `TileSet.time_index` finds a time on the store's axis; `ERA5Checker(grib_hours=...)` and `validate --full-day-grib` read the 24-hour GRIB files of the conversion (#13).
+- `healpix_hk27.cams.CAMSChecker` and `validate --product cams`: the same check for CAMS EAC4 HK27, with a report on the week 2024-09-01 to 07 in `docs/report/cams` (#17).

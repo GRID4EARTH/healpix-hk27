@@ -6,6 +6,9 @@ The first product is **ERA5 at HEALPix level 8**: `nside` 256, about 25 km
 cells, cell centres at the WGS84 geodetic latitude. It holds about 60
 variables, hourly and daily, on 25 pressure levels.
 
+The second is **CAMS EAC4 at HEALPix level 7** (about 50 km cells): 21
+variables, aerosols and ozone included, every 3 hours and daily.
+
 This package lets a user of these data check, variable by variable, how the
 HEALPix fields compare with the ERA5 fields they were made from.
 
@@ -14,6 +17,8 @@ HEALPix fields compare with the ERA5 fields they were made from.
 - [`docs/report`](docs/report) gives the results for the week 2024-09-01 to 07: a
   [table of every variable](docs/report/variables.md), the coasts, masked
   vectors, the global means and the daily fields.
+- [`docs/report/cams`](docs/report/cams) gives the results for CAMS, for the same
+  week.
 - The [notebooks](notebooks) run the checks.
 
 ## Viewing the data
@@ -85,6 +90,8 @@ The command writes, for each variable, level and hour:
 - one entry in `results.json`.
 
 On a 16-core machine it takes about 15 s per field.
+
+For CAMS, install the `cams` extra instead of `era5` and add `--product cams`.
 
 ## Data and licence
 

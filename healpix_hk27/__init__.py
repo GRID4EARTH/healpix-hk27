@@ -5,6 +5,7 @@
 - :mod:`healpix_hk27.store`: full-sphere maps from the tiled stores.
 - :mod:`healpix_hk27.era5`: the check of the ERA5 HK27 fields against their
   ERA5 source (extra ``era5``).
+- :mod:`healpix_hk27.cams`: the same check for CAMS EAC4 HK27.
 - :mod:`healpix_hk27.validate`: the check of every variable, as a report.
 """
 

@@ -1,9 +1,9 @@
-"""Run the spectral check on every ERA5 HK27 variable and write a report.
+"""Run the spectral check on every ERA5 or CAMS HK27 variable and write a report.
 
 ::
 
     python -m healpix_hk27.validate --grib-dir /tmp/grib --out report/ \\
-        [--date 2024-09-01] [--hours 0 12] [--variables tas,hus,...] [--download]
+        [--product era5|cams] [--date 2024-09-01] [--hours 0 12] [--variables tas,hus,...] [--download]
 
 For each check it writes ``KEY.npz`` (the four spectra), ``KEY.png`` (the
 figure) and one line in ``results.json``. A run that stops can be started
@@ -19,12 +19,13 @@ from pathlib import Path
 
 import numpy as np
 
+from healpix_hk27.cams import CAMSChecker, cams_tiles
 from healpix_hk27.era5 import ERA5Checker
-from healpix_hk27.spectra import summary
+from healpix_hk27.spectra import DEFAULT_BANDS, summary
 from healpix_hk27.store import TileSet
 
 
-def record(check, out: Path, results: dict) -> dict:
+def record(check, out: Path, results: dict, bands=DEFAULT_BANDS) -> dict:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -32,7 +33,7 @@ def record(check, out: Path, results: dict) -> dict:
 
     from healpix_hk27.plot import plot_spectra
 
-    s = summary(check.spectra)
+    s = summary(check.spectra, bands)
     s.update(
         variable=check.variable, method=check.method, hour=check.hour, level=check.level,
         masked_source=check.masked_source, masked_healpix=check.masked_healpix,
@@ -53,6 +54,7 @@ def record(check, out: Path, results: dict) -> dict:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--product", choices=("era5", "cams"), default="era5")
     ap.add_argument("--grib-dir", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--date", default="2024-09-01")
@@ -63,20 +65,25 @@ def main(argv=None) -> None:
         help="the GRIB files hold the 24 hours, as those of the conversion",
     )
     ap.add_argument("--variables", default=None, help="comma-separated, default all")
-    ap.add_argument("--download", action="store_true", help="fetch missing GRIB from CDS")
+    ap.add_argument("--download", action="store_true", help="fetch missing GRIB from CDS or ADS")
     args = ap.parse_args(argv)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     res_path = out / "results.json"
     results = json.loads(res_path.read_text()) if res_path.exists() else {}
-    checker = ERA5Checker(
-        TileSet(),
-        date=args.date,
-        hours=args.hours,
-        grib_dir=args.grib_dir,
-        grib_hours=range(24) if args.full_day_grib else None,
-    )
+    if args.product == "cams":
+        checker = CAMSChecker(
+            cams_tiles(), date=args.date, hours=args.hours, grib_dir=args.grib_dir
+        )
+    else:
+        checker = ERA5Checker(
+            TileSet(),
+            date=args.date,
+            hours=args.hours,
+            grib_dir=args.grib_dir,
+            grib_hours=range(24) if args.full_day_grib else None,
+        )
     if args.download:
         checker.download()
     variables = None if args.variables is None else args.variables.split(",")
@@ -104,11 +111,12 @@ def main(argv=None) -> None:
             print(f"{stem:34s} ERROR {type(err).__name__}: {err}", flush=True)
             continue
         for check in checks:
-            s = record(check, out, results)
+            s = record(check, out, results, checker.bands)
             b = s["bands"]
             print(
                 f"{check.key:34s} res/src={s['res_over_src_total']:.2e}  "
-                f"T[1-50]={b[0]['transfer']:.4f}  T[401-500]={b[3]['transfer']:.3f}  "
+                f"T[1-50]={b[0]['transfer']:.4f}  "
+                f"T[{b[3]['l'][0]}-{b[3]['l'][1]}]={b[3]['transfer']:.3f}  "
                 f"({time.time() - t0:.0f} s)",
                 flush=True,
             )

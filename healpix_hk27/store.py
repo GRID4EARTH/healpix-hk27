@@ -1,8 +1,8 @@
 """Read full HEALPix maps from the tiled HK27 stores.
 
-The ERA5 HK27 trial week is written as 768 Zarr stores, one per HEALPix level-3
-cell (``..._L3_C{0..767}.zarr``). Each holds the 1,024 level-8 cells of its
-parent, in nested order, under ``{tau}/{level}/{variable}``, with the
+An HK27 trial week is written as 768 Zarr stores, one per HEALPix level-3
+cell (``..._L3_C{0..767}.zarr``). Each holds the cells of its parent (1,024 for ERA5 at
+level 8, 256 for CAMS at level 7), in nested order, under ``{tau}/{level}/{variable}``, with the
 ``cell_ids`` of those cells. :class:`TileSet` puts the tiles together into
 one full-sphere map.
 """

@@ -12,6 +12,8 @@ source. It answers four questions for the users of these data:
 4. Are the global means kept, and do the daily fields agree with the hourly
    ones? (Section 7.)
 
+The same checks for CAMS are in [`cams/`](cams/README.md).
+
 Section 8 gives the limits of this report. The table of
 [every variable](variables.md) gives the numbers for each one.
 
