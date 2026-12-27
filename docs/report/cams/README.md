@@ -14,13 +14,13 @@ explains how to read the figures.
 
 ## 1. Summary
 
-| Check                                                       | Extent                                     | Result                                                          |
-| ----------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------- |
-| Empty cells                                                 | every tile, time, variable and EAC4 level  | none                                                            |
-| PSF fits flagged as not converged                           | every PSF variable, 3-hourly and daily     | none                                                            |
-| Spectra against the source                                  | 462: 00 and 12 UTC, 850, 500, 200, 50 hPa  | none failed; see section 2                                      |
-| Global mean against the source                              | every time and EAC4 level                  | within 0.4 % of the standard deviation of the field             |
-| Daily mean against the mean of its 8 maps, cell by cell     | every day and EAC4 level                   | rms difference below 0.5 % of the standard deviation            |
+| Check                                                   | Extent                                    | Result                                               |
+| ------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------- |
+| Empty cells                                             | every tile, time, variable and EAC4 level | none                                                 |
+| PSF fits flagged as not converged                       | every PSF variable, 3-hourly and daily    | none                                                 |
+| Spectra against the source                              | 462: 00 and 12 UTC, 850, 500, 200, 50 hPa | none failed; see section 2                           |
+| Global mean against the source                          | every time and EAC4 level                 | within 0.4 % of the standard deviation of the field  |
+| Daily mean against the mean of its 8 maps, cell by cell | every day and EAC4 level                  | rms difference below 0.5 % of the standard deviation |
 
 Points to watch:
 
@@ -31,19 +31,19 @@ Points to watch:
 
 ## 2. Spectra
 
-| Method             | Spectra | Variables                                       | Transfer (median), `l` 1–50 / 101–150 / 151–200 / 201–255 |
-| ------------------ | ------: | ----------------------------------------------- | --------------------------------------------------------- |
-| `sht`              |     154 | `tas`, `pres_msl`, `o3vi`, `ta`, `rho`          | 1.000 / 1.000 / 1.000 / 1.000                             |
-| `sht_spin1`        |      28 | 10 m wind (E and B)                             | 1.000 / 1.000 / 1.000 / 1.000                             |
-| `psf`              |     266 | `huss`, `hus`, `o3`, the 10 aerosol optical depths | 1.001 / 1.063 / 1.097 / 1.062                          |
-| `psf_conservative` |      14 | `prw`                                           | 1.001 / 1.063 / 1.093 / 1.057                             |
+| Method             | Spectra | Variables                                          | Transfer (median), `l` 1–50 / 101–150 / 151–200 / 201–255 |
+| ------------------ | ------: | -------------------------------------------------- | --------------------------------------------------------- |
+| `sht`              |     154 | `tas`, `pres_msl`, `o3vi`, `ta`, `rho`             | 1.000 / 1.000 / 1.000 / 1.000                             |
+| `sht_spin1`        |      28 | 10 m wind (E and B)                                | 1.000 / 1.000 / 1.000 / 1.000                             |
+| `psf`              |     266 | `huss`, `hus`, `o3`, the 10 aerosol optical depths | 1.001 / 1.063 / 1.097 / 1.062                             |
+| `psf_conservative` |      14 | `prw`                                              | 1.001 / 1.063 / 1.093 / 1.057                             |
 
 ![Median transfer and coherence by method](figures/transfer_by_method.png)
 
 - The harmonic fields are the CAMS fields up to T255: the residual is at most
   5e-9 of the power of the source.
 - The PSF fields keep the large scales and sharpen the small ones by 6 to 10 %,
-  as for ERA5 but less. The residual is at most 3e-4 of the power of the source.
+  as for ERA5 but less. The residual is at most 7e-4 of the power of the source.
 - The coherence stays above 0.99 up to `l = 100`. It falls at `l > 150` for
   `hus` and `o3` in the stratosphere (0.51 at worst, `hus` at 50 hPa), where
   these fields are smooth: these scales hold about 1e-5 of their power.
@@ -59,19 +59,19 @@ Points to watch:
 The largest value of the HEALPix map against that of the source, over the 56
 times:
 
-| Field             | Ratio, median | Ratio, worst | Source → HEALPix, there |
-| ----------------- | ------------: | -----------: | ----------------------- |
-| `aod469`          |          1.03 |         1.12 | 4.84 → 5.45             |
-| `aod550`          |          1.03 |         1.13 | 3.99 → 4.48             |
-| `aod670`          |          1.04 |         1.13 | 3.01 → 3.39             |
-| `aod865`          |          1.04 |         1.14 | 3.14 → 3.59             |
-| `aod1240`         |          1.05 |         1.14 | 3.17 → 3.62             |
-| `bcaod550`        |          1.05 |         1.20 | 0.716 → 0.858           |
-| `duaod550`        |          1.05 |         1.14 | 2.84 → 3.25             |
-| `omaod550`        |          1.03 |         1.09 | 5.20 → 5.67             |
-| `ssaod550`        |          1.03 |         1.12 | 0.665 → 0.744           |
-| `suaod550`        |          1.10 |         1.17 | 2.13 → 2.49             |
-| `o3` at 900 hPa   |          1.07 |         1.25 | 4.85e-7 → 6.07e-7       |
+| Field           | Ratio, median | Ratio, worst | Source → HEALPix, there |
+| --------------- | ------------: | -----------: | ----------------------- |
+| `aod469`        |          1.03 |         1.12 | 4.84 → 5.45             |
+| `aod550`        |          1.03 |         1.13 | 3.99 → 4.48             |
+| `aod670`        |          1.04 |         1.13 | 3.01 → 3.39             |
+| `aod865`        |          1.04 |         1.14 | 3.14 → 3.59             |
+| `aod1240`       |          1.05 |         1.14 | 3.17 → 3.62             |
+| `bcaod550`      |          1.05 |         1.20 | 0.716 → 0.858           |
+| `duaod550`      |          1.05 |         1.14 | 2.84 → 3.25             |
+| `omaod550`      |          1.03 |         1.09 | 5.20 → 5.67             |
+| `ssaod550`      |          1.03 |         1.12 | 0.665 → 0.744           |
+| `suaod550`      |          1.10 |         1.17 | 2.13 → 2.49             |
+| `o3` at 900 hPa |          1.07 |         1.25 | 4.85e-7 → 6.07e-7       |
 
 At most 11 cells of 196 608 are above the source maximum, and what they hold
 above it is less than 3e-4 of the global mean. This is the deconvolution of the
